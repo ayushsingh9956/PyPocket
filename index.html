@@ -21,6 +21,17 @@
       --code-bg: #0b1120;
       --gutter-bg: #111827;
       --out-bg: #020617;
+
+      /* Syntax Highlighting Colors (Dark Theme) */
+      --tok-kw: #c084fc;       /* Keywords: def, if, for, import, return */
+      --tok-builtin: #38bdf8;  /* Built-in functions: print, range, len, input */
+      --tok-func: #60a5fa;     /* Other functions & methods: sqrt, my_func */
+      --tok-op: #fb7185;       /* Operators: +, -, *, /, =, ==, !=, <, > */
+      --tok-str: #4ade80;      /* Strings: "hello", 'world' */
+      --tok-num: #fbbf24;      /* Numbers: 144, 3.14 */
+      --tok-comment: #64748b;  /* Comments: # note */
+      --tok-dec: #facc15;      /* Decorators: @staticmethod */
+      --tok-punc: #94a3b8;     /* Brackets & colons: ( ) [ ] : */
     }
 
     [data-theme="light"] {
@@ -38,6 +49,17 @@
       --code-bg: #ffffff;
       --gutter-bg: #f8fafc;
       --out-bg: #f8fafc;
+
+      /* Syntax Highlighting Colors (Light Theme) */
+      --tok-kw: #7c3aed;
+      --tok-builtin: #0284c7;
+      --tok-func: #2563eb;
+      --tok-op: #e11d48;
+      --tok-str: #15803d;
+      --tok-num: #d97706;
+      --tok-comment: #94a3b8;
+      --tok-dec: #ca8a04;
+      --tok-punc: #475569;
     }
 
     * {
@@ -207,7 +229,7 @@
       cursor: pointer;
     }
 
-    /* Editor + Line Number Gutter */
+    /* Editor + Line Number Gutter + Syntax Highlight Overlay */
     .editor-wrapper {
       flex: 1;
       display: flex;
@@ -224,7 +246,7 @@
       color: var(--muted);
       font-family: "Fira Code", "JetBrains Mono", Consolas, monospace;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 21px;
       text-align: right;
       user-select: none;
       overflow: hidden;
@@ -233,7 +255,7 @@
 
     .line-num {
       padding: 0 8px 0 4px;
-      height: 21px; /* matches 14px * 1.5 */
+      height: 21px;
     }
 
     .line-num.err-line {
@@ -242,22 +264,67 @@
       font-weight: 700;
     }
 
-    #code-editor {
+    .editor-stage {
+      position: relative;
       flex: 1;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+
+    #code-highlight,
+    #code-editor {
+      position: absolute;
+      inset: 0;
       width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 12px;
       border: none;
       outline: none;
-      resize: none;
-      padding: 12px;
-      background: var(--code-bg);
-      color: var(--text);
       font-family: "Fira Code", "JetBrains Mono", Consolas, monospace;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 21px;
+      letter-spacing: 0;
       tab-size: 4;
       white-space: pre;
-      overflow: auto;
+      word-wrap: normal;
     }
+
+    #code-highlight {
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      color: var(--text);
+      background: transparent;
+    }
+
+    #code-editor {
+      z-index: 2;
+      resize: none;
+      overflow: auto;
+      background: transparent;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      caret-color: var(--text);
+    }
+
+    #code-editor::selection,
+    #repl-input::selection {
+      background: rgba(59, 130, 246, 0.35);
+    }
+
+    /* Syntax Token Classes */
+    .tok-kw      { color: var(--tok-kw); font-weight: 600; }
+    .tok-builtin { color: var(--tok-builtin); font-weight: 600; }
+    .tok-func    { color: var(--tok-func); }
+    .tok-op      { color: var(--tok-op); font-weight: 600; }
+    .tok-str     { color: var(--tok-str); }
+    .tok-num     { color: var(--tok-num); }
+    .tok-comment { color: var(--tok-comment); font-style: italic; }
+    .tok-dec     { color: var(--tok-dec); }
+    .tok-punc    { color: var(--tok-punc); }
 
     /* Output Pane: Full-screen overlay in Portrait, Half-screen side-by-side in Landscape */
     .output-pane {
@@ -362,9 +429,15 @@
       word-break: break-word;
     }
 
-    .repl-cmd {
+    .repl-cmd-line {
+      display: block;
+    }
+
+    .repl-prompt {
+      font-family: "Fira Code", "JetBrains Mono", Consolas, monospace;
+      font-weight: 700;
       color: var(--accent);
-      font-weight: 600;
+      user-select: none;
     }
 
     .repl-input-row {
@@ -376,22 +449,55 @@
       border-top: 1px solid var(--border);
     }
 
-    .repl-prompt {
-      font-family: monospace;
-      font-weight: 700;
-      color: var(--accent);
+    /* Highlighted REPL Input Stage */
+    .repl-input-stage {
+      position: relative;
+      flex: 1;
+      height: 36px;
+      min-width: 0;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    #repl-highlight,
+    #repl-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 7px 10px;
+      border: none;
+      outline: none;
+      font-family: "Fira Code", "JetBrains Mono", Consolas, monospace;
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0;
+      white-space: pre;
+    }
+
+    #repl-highlight {
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      color: var(--text);
+      background: transparent;
     }
 
     #repl-input {
-      flex: 1;
-      background: var(--code-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-family: monospace;
-      font-size: 14px;
-      outline: none;
+      z-index: 2;
+      background: transparent;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      caret-color: var(--text);
+      overflow-x: auto;
+    }
+
+    #repl-input::placeholder {
+      color: var(--muted);
+      -webkit-text-fill-color: var(--muted);
+      opacity: 0.7;
     }
 
     /* Quick Symbol Toolbar for Mobile */
@@ -512,7 +618,10 @@
 
           <div class="editor-wrapper">
             <div id="line-numbers" class="line-numbers" aria-hidden="true"></div>
-            <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+            <div class="editor-stage">
+              <pre id="code-highlight" aria-hidden="true"></pre>
+              <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+            </div>
           </div>
         </div>
 
@@ -537,7 +646,10 @@
         <div id="repl-log" class="repl-log"></div>
         <div class="repl-input-row">
           <span class="repl-prompt">&gt;&gt;&gt;</span>
-          <input id="repl-input" type="text" placeholder="Type Python code and press Enter..." autocomplete="off" autocorrect="off" autocapitalize="off" />
+          <div class="repl-input-stage">
+            <div id="repl-highlight" aria-hidden="true"></div>
+            <input id="repl-input" type="text" placeholder="Type Python code and press Enter..." spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" />
+          </div>
           <button id="repl-run-btn" class="run-btn" onclick="runReplLine()" disabled>Send</button>
         </div>
       </section>
@@ -587,20 +699,81 @@
     let errorLineNumber = null;
 
     const editor = document.getElementById("code-editor");
+    const codeHighlight = document.getElementById("code-highlight");
     const lineNumbers = document.getElementById("line-numbers");
     const outputConsole = document.getElementById("output-console");
     const outputPane = document.getElementById("output-pane");
     const replLog = document.getElementById("repl-log");
     const replInput = document.getElementById("repl-input");
+    const replHighlight = document.getElementById("repl-highlight");
     const statusDot = document.getElementById("status-dot");
     const runBtn = document.getElementById("run-btn");
     const replRunBtn = document.getElementById("repl-run-btn");
 
     // Default starter code
-    const defaultCode = `import math\n\nname = "Android Python"\nprint("Hello from", name)\nprint("Square root of 144 is:", math.sqrt(144))\n\nfor i in range(1, 4):\n    print(f"Step {i}: Ready!")`;
+    const defaultCode = `# PyPocket Syntax Highlighting Demo\nimport math\n\ndef greet(user):\n    return f"Hello, {user}!"\n\nname = "Android Python"\nprint(greet(name))\nprint("Square root of 144 =", math.sqrt(144))\n\nfor i in range(1, 4):\n    if i % 2 == 0:\n        print(f"Step {i}: Even")\n    else:\n        print(f"Step {i}: Odd")`;
     editor.value = localStorage.getItem("pypocket_code") || defaultCode;
 
-    // Render synchronized line numbers
+    // Escape HTML characters safely
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // Lightweight single-pass Python syntax highlighter
+    const pyTokenRegex = new RegExp(
+      [
+        /(#[^\n]*)/.source,                                                                                   // 1: Comment
+        /([fFrRbBuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'))/.source,     // 2: String
+        /(@[A-Za-z_]\w*)/.source,                                                                             // 3: Decorator
+        /\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b/.source, // 4: Keyword
+        /\b(abs|all|any|bin|bool|chr|dict|dir|divmod|enumerate|eval|exec|filter|float|format|getattr|hasattr|hash|help|hex|id|input|int|isinstance|issubclass|iter|len|list|map|max|min|next|object|oct|open|ord|pow|print|range|repr|reversed|round|set|setattr|slice|sorted|str|sum|super|tuple|type|vars|zip)\b/.source, // 5: Built-in Function
+        /\b([A-Za-z_]\w*)(?=\s*\()/.source,                                                                   // 6: Custom/Method Function Call
+        /\b(0[xXbBoO][\da-fA-F_]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b/.source,                                  // 7: Number
+        /(==|!=|<=|>=|\*\*|\/\/|<<|>>|\+=|-=|\*=|\/=|%=|&=|\|=|\^=|:=|->|[+\-*/%&|^~<>!=])/.source,          // 8: Operator
+        /([()\[\]{}:.,])/.source                                                                              // 9: Brackets & Punctuation
+      ].join("|"),
+      "g"
+    );
+
+    function highlightPython(code) {
+      let result = "";
+      let lastIndex = 0;
+
+      for (const match of code.matchAll(pyTokenRegex)) {
+        if (match.index > lastIndex) {
+          result += escapeHtml(code.slice(lastIndex, match.index));
+        }
+
+        const text = escapeHtml(match[0]);
+        let cls = "";
+        if (match[1]) cls = "tok-comment";
+        else if (match[2]) cls = "tok-str";
+        else if (match[3]) cls = "tok-dec";
+        else if (match[4]) cls = "tok-kw";
+        else if (match[5]) cls = "tok-builtin";
+        else if (match[6]) cls = "tok-func";
+        else if (match[7]) cls = "tok-num";
+        else if (match[8]) cls = "tok-op";
+        else if (match[9]) cls = "tok-punc";
+
+        result += cls ? `<span class="${cls}">${text}</span>` : text;
+        lastIndex = match.index + match[0].length;
+      }
+
+      if (lastIndex < code.length) {
+        result += escapeHtml(code.slice(lastIndex));
+      }
+
+      if (code.endsWith("\n")) {
+        result += " ";
+      }
+      return result;
+    }
+
+    // Render synchronized line numbers & syntax colors for Compiler Editor
     function updateLineNumbers() {
       const totalLines = editor.value.split("\n").length;
       let html = "";
@@ -612,18 +785,40 @@
       lineNumbers.scrollTop = editor.scrollTop;
     }
 
-    updateLineNumbers();
+    function updateEditorView() {
+      codeHighlight.innerHTML = highlightPython(editor.value);
+      updateLineNumbers();
+      syncScroll();
+    }
 
-    // Auto-save, clear error highlight, and update line numbers on edit
+    function syncScroll() {
+      codeHighlight.scrollTop = editor.scrollTop;
+      codeHighlight.scrollLeft = editor.scrollLeft;
+      lineNumbers.scrollTop = editor.scrollTop;
+    }
+
+    // Render syntax colors for Interpreter (REPL) live input
+    function updateReplHighlight() {
+      replHighlight.innerHTML = highlightPython(replInput.value);
+      replHighlight.scrollLeft = replInput.scrollLeft;
+    }
+
+    updateEditorView();
+    updateReplHighlight();
+
+    // Auto-save, clear error highlight, and re-highlight on edit
     editor.addEventListener("input", () => {
       errorLineNumber = null;
       localStorage.setItem("pypocket_code", editor.value);
-      updateLineNumbers();
+      updateEditorView();
     });
 
-    // Keep line-number gutter synced while scrolling
-    editor.addEventListener("scroll", () => {
-      lineNumbers.scrollTop = editor.scrollTop;
+    editor.addEventListener("scroll", syncScroll);
+
+    // Sync REPL input highlight and horizontal scroll
+    replInput.addEventListener("input", updateReplHighlight);
+    replInput.addEventListener("scroll", () => {
+      replHighlight.scrollLeft = replInput.scrollLeft;
     });
 
     // Support Tab key in editor
@@ -675,6 +870,14 @@
       target.scrollTop = target.scrollHeight;
     }
 
+    function appendReplCommand(line) {
+      const row = document.createElement("div");
+      row.className = "repl-cmd-line";
+      row.innerHTML = `<span class="repl-prompt">&gt;&gt;&gt; </span>${highlightPython(line)}`;
+      replLog.appendChild(row);
+      replLog.scrollTop = replLog.scrollHeight;
+    }
+
     function renderErrorCard(target, errObj) {
       const card = document.createElement("div");
       card.className = "err-card";
@@ -712,7 +915,7 @@
       errorLineNumber = null;
       editor.value = "";
       localStorage.setItem("pypocket_code", "");
-      updateLineNumbers();
+      updateEditorView();
     }
 
     // Quick Symbol Insertion
@@ -725,7 +928,9 @@
       if (el === editor) {
         errorLineNumber = null;
         localStorage.setItem("pypocket_code", editor.value);
-        updateLineNumbers();
+        updateEditorView();
+      } else if (el === replInput) {
+        updateReplHighlight();
       }
     }
 
@@ -884,8 +1089,9 @@ def _run_repl_line(line):
       replHistory.push(line);
       historyIndex = replHistory.length;
       replInput.value = "";
+      updateReplHighlight();
 
-      appendToConsole(replLog, ">>> " + line + "\n", "repl-cmd");
+      appendReplCommand(line);
 
       pyodide.setStdout({ batched: (msg) => appendToConsole(replLog, msg + "\n") });
       pyodide.setStderr({ batched: (msg) => appendToConsole(replLog, msg + "\n", "out-err") });
@@ -913,6 +1119,7 @@ def _run_repl_line(line):
         if (historyIndex > 0) {
           historyIndex--;
           replInput.value = replHistory[historyIndex];
+          updateReplHighlight();
         }
       } else if (e.key === "ArrowDown") {
         if (historyIndex < replHistory.length - 1) {
@@ -922,6 +1129,7 @@ def _run_repl_line(line):
           historyIndex = replHistory.length;
           replInput.value = "";
         }
+        updateReplHighlight();
       }
     });
 
