@@ -634,13 +634,13 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .learn-badge-red {
       background: var(--danger);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       padding: 2px 7px;
       border-radius: 99px;
       font-weight: 700;
@@ -649,13 +649,13 @@
     .learn-body {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 14px 28px;
-      max-width: 860px;
+      padding: 14px 12px 32px;
+      max-width: 900px;
       width: 100%;
       margin: 0 auto;
     }
 
-    /* Choice Cards Screen */
+    /* Language Choice Cards */
     .choice-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -677,26 +677,13 @@
       color: var(--text);
     }
 
-    .choice-card:active {
-      transform: scale(0.98);
-    }
-
+    .choice-card:active { transform: scale(0.98); }
     .choice-card.python:hover { border-color: #3b82f6; }
     .choice-card.html:hover { border-color: #f97316; }
 
-    .choice-icon {
-      font-size: 2rem;
-    }
-
-    .choice-card h3 {
-      font-size: 1.15rem;
-    }
-
-    .choice-card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
+    .choice-icon { font-size: 2rem; }
+    .choice-card h3 { font-size: 1.15rem; }
+    .choice-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
 
     .choice-tag {
       align-self: flex-start;
@@ -708,66 +695,83 @@
       color: var(--accent);
     }
 
-    /* Course Controls */
-    .course-nav {
+    /* Category Grid */
+    .learn-topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .level-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .level-tab {
+    .learn-search {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+      color: var(--text);
+      font-size: 0.86rem;
+      outline: none;
+      margin-bottom: 12px;
     }
+    .learn-search:focus { border-color: var(--accent); }
 
-    .level-tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    /* Lesson Cards */
-    .lesson-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
       gap: 10px;
     }
 
-    .lesson-top {
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .cat-card:active { transform: scale(0.98); }
+    .cat-card:hover { border-color: var(--accent); }
+
+    .cat-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px;
     }
 
-    .lesson-top h4 {
-      font-size: 0.98rem;
+    .cat-icon { font-size: 1.35rem; }
+
+    .cat-card h4 {
+      font-size: 0.92rem;
+      line-height: 1.25;
     }
 
-    .lvl-pill {
+    .cat-card p {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .cat-count {
+      margin-top: auto;
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
+      color: var(--accent);
+    }
+
+    /* Level Badges */
+    .lvl-pill {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
       border-radius: 99px;
       text-transform: uppercase;
       flex-shrink: 0;
@@ -776,10 +780,116 @@
     .lvl-intermediate { background: rgba(59, 130, 246, 0.18); color: var(--accent); }
     .lvl-advanced { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
 
-    .lesson-desc {
+    /* Category Detail View */
+    .detail-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .detail-hero h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-hero p {
       font-size: 0.86rem;
       color: var(--muted);
       line-height: 1.5;
+    }
+
+    .detail-notes {
+      margin-top: 10px;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .detail-notes li { margin-bottom: 4px; }
+
+    .section-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 16px 0 8px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Detailed Reference Items (Methods / Functions / Keywords / Tags) */
+    .ref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ref-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ref-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ref-name {
+      font-family: "Fira Code", Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--tok-builtin);
+      background: var(--code-bg);
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .ref-desc {
+      font-size: 0.83rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .ref-ex {
+      font-family: "Fira Code", Consolas, monospace;
+      font-size: 0.77rem;
+      color: var(--muted);
+      background: var(--code-bg);
+      padding: 5px 8px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Example Cards */
+    .example-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .example-card h4 {
+      font-size: 0.9rem;
     }
 
     .lesson-code {
@@ -803,15 +913,13 @@
 
     .html-preview-frame {
       width: 100%;
-      height: 180px;
+      height: 190px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #ffffff;
       display: none;
     }
-    .html-preview-frame.visible {
-      display: block;
-    }
+    .html-preview-frame.visible { display: block; }
   </style>
 </head>
 <body>
@@ -927,7 +1035,7 @@
     <div class="learn-header">
       <div class="learn-title">
         <span>Learn Coding</span>
-        <span class="learn-badge-red">Basic → Advanced</span>
+        <span class="learn-badge-red">Complete Reference</span>
       </div>
       <button class="small-btn" onclick="closeLearnModal()">✕ Close</button>
     </div>
@@ -956,19 +1064,16 @@
     const runBtn = document.getElementById("run-btn");
     const replRunBtn = document.getElementById("repl-run-btn");
 
-    // Default starter code
     const defaultCode = `# PyPocket Syntax Highlighting Demo\nimport math\n\ndef greet(user):\n    return f"Hello, {user}!"\n\nname = "Android Python"\nprint(greet(name))\nprint("Square root of 144 =", math.sqrt(144))\n\nfor i in range(1, 4):\n    if i % 2 == 0:\n        print(f"Step {i}: Even")\n    else:\n        print(f"Step {i}: Odd")`;
     editor.value = localStorage.getItem("pypocket_code") || defaultCode;
 
-    // Escape HTML characters safely
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
     }
 
-    // Lightweight single-pass Python syntax highlighter
     const pyTokenRegex = new RegExp(
       [
         /(#[^\n]*)/.source,
@@ -1019,7 +1124,6 @@
       return result;
     }
 
-    // Render synchronized line numbers & syntax colors for Compiler Editor
     function updateLineNumbers() {
       const totalLines = editor.value.split("\n").length;
       let html = "";
@@ -1043,7 +1147,6 @@
       lineNumbers.scrollTop = editor.scrollTop;
     }
 
-    // Render syntax colors for Interpreter (REPL) live input
     function updateReplHighlight() {
       replHighlight.innerHTML = highlightPython(replInput.value);
       replHighlight.scrollLeft = replInput.scrollLeft;
@@ -1052,7 +1155,6 @@
     updateEditorView();
     updateReplHighlight();
 
-    // Auto-save, clear error highlight, and re-highlight on edit
     editor.addEventListener("input", () => {
       errorLineNumber = null;
       localStorage.setItem("pypocket_code", editor.value);
@@ -1060,14 +1162,12 @@
     });
 
     editor.addEventListener("scroll", syncScroll);
-
-    // Sync REPL input highlight and horizontal scroll
     replInput.addEventListener("input", updateReplHighlight);
     replInput.addEventListener("scroll", () => {
       replHighlight.scrollLeft = replInput.scrollLeft;
     });
 
-    // Smart Auto-Indent (after ':' adds 4 spaces) & Smart 4-Space Erase
+    // Smart Auto-Indent (4 spaces after ':') & Single-Tap 4-Space Erase
     function handleSmartEnter() {
       const start = editor.selectionStart;
       const end = editor.selectionEnd;
@@ -1114,21 +1214,16 @@
         e.preventDefault();
         handleSmartEnter();
       } else if (e.key === "Backspace") {
-        if (handleSmartBackspace()) {
-          e.preventDefault();
-        }
+        if (handleSmartBackspace()) e.preventDefault();
       }
     });
 
-    // Fallback for Android virtual keyboards that send key === "Unidentified"
     editor.addEventListener("beforeinput", (e) => {
       if (e.inputType === "insertLineBreak") {
         e.preventDefault();
         handleSmartEnter();
       } else if (e.inputType === "deleteContentBackward") {
-        if (handleSmartBackspace()) {
-          e.preventDefault();
-        }
+        if (handleSmartBackspace()) e.preventDefault();
       }
     });
 
@@ -1145,26 +1240,19 @@
       applyTheme(current === "dark" ? "light" : "dark");
     }
 
-    // Mode Switching (Compiler vs Interpreter)
     function setMode(mode) {
       currentMode = mode;
       document.getElementById("btn-compiler").classList.toggle("active", mode === "compiler");
       document.getElementById("btn-interpreter").classList.toggle("active", mode === "interpreter");
-
       document.getElementById("compiler-view").style.display = mode === "compiler" ? "flex" : "none";
       document.getElementById("interpreter-view").style.display = mode === "interpreter" ? "flex" : "none";
-
-      if (mode === "interpreter") {
-        replInput.focus();
-      }
+      if (mode === "interpreter") replInput.focus();
     }
 
-    // Portrait Output Toggle
     function showPortraitOutput(show) {
       outputPane.classList.toggle("portrait-open", show);
     }
 
-    // Output Helpers
     function appendToConsole(target, text, cls = "") {
       const span = document.createElement("span");
       if (cls) span.className = cls;
@@ -1221,7 +1309,6 @@
       updateEditorView();
     }
 
-    // Quick Symbol Insertion
     function insertAtCursor(el, text) {
       const start = el.selectionStart;
       const end = el.selectionEnd;
@@ -1243,189 +1330,739 @@
     }
 
     // =========================================================================
-    // LEARN CODING MODULE (Python & HTML — Basic to Advanced)
+    // COMPLETE CATEGORY-BASED LEARN CODING ENCYCLOPEDIA (PYTHON & HTML)
     // =========================================================================
-    const learnCourses = {
-      python: {
-        name: "Python",
-        lessons: [
-          {
-            level: "basic",
-            title: "1. Print, Variables & Data Types",
-            desc: "Variables store data without needing a type keyword. Python supports strings (str), integers (int), decimals (float), and booleans (bool).",
-            code: `name = "Rahul"\nage = 16\npi = 3.14\nis_coder = True\n\nprint("Name:", name)\nprint("Type of age:", type(age))`
-          },
-          {
-            level: "basic",
-            title: "2. User Input & Type Conversion",
-            desc: "input() always returns a string. Convert it using int() or float() before doing math.",
-            code: `num_text = "25"\nnum = int(num_text)\nprint("Double:", num * 2)\n\n# Try interactive input:\n# user = input("Enter your name: ")\n# print("Welcome,", user)`
-          },
-          {
-            level: "basic",
-            title: "3. Operators (Arithmetic, Comparison, Logical)",
-            desc: "Use +, -, *, /, // (floor division), % (remainder), and ** (power). Combine conditions with and, or, not.",
-            code: `a, b = 10, 3\nprint("Power:", a ** b)\nprint("Floor Div:", a // b, "Remainder:", a % b)\nprint("Check:", a > 5 and b < 5)`
-          },
-          {
-            level: "basic",
-            title: "4. Conditions (if / elif / else)",
-            desc: "Python uses 4-space indentation after a colon (:) to define code blocks.",
-            code: `score = 86\n\nif score >= 90:\n    print("Grade: A+")\nelif score >= 75:\n    print("Grade: A")\nelse:\n    print("Keep practicing!")`
-          },
-          {
-            level: "basic",
-            title: "5. Loops (for, while, break, continue)",
-            desc: "for loops iterate over ranges or lists. while loops repeat until a condition becomes False.",
-            code: `for i in range(1, 6):\n    if i == 3:\n        continue\n    print("for:", i)\n\ncount = 3\nwhile count > 0:\n    print("countdown:", count)\n    count -= 1`
-          },
-          {
-            level: "intermediate",
-            title: "6. Lists, Tuples, Sets & Dictionaries",
-            desc: "Lists are editable arrays, tuples are fixed, sets remove duplicates, and dicts store key-value pairs.",
-            code: `fruits = ["apple", "mango"]\nfruits.append("banana")\n\nstudent = {"name": "Aarav", "marks": 95}\nprint(fruits[0], "->", student["marks"])\n\nunique_nums = set([1, 2, 2, 3])\nprint("Unique:", unique_nums)`
-          },
-          {
-            level: "intermediate",
-            title: "7. Functions, *args, **kwargs & Lambda",
-            desc: "Functions make code reusable. Use default arguments, *args for multiple inputs, and lambda for one-line functions.",
-            code: `def total(*nums):\n    return sum(nums)\n\nsquare = lambda x: x * x\n\nprint("Sum:", total(5, 10, 15))\nprint("Square of 7:", square(7))`
-          },
-          {
-            level: "intermediate",
-            title: "8. List Comprehensions & String Formatting",
-            desc: "Build transformed lists in a single clean line, and format strings cleanly with f-strings.",
-            code: `evens = [n * n for n in range(1, 11) if n % 2 == 0]\nprint("Even squares:", evens)\n\nprice = 49.5\nprint(f"Total cost: Rs. {price:.2f}")`
-          },
-          {
-            level: "intermediate",
-            title: "9. Error Handling (try / except / finally)",
-            desc: "Catch runtime errors safely so your program never crashes unexpectedly.",
-            code: `try:\n    result = 10 / 0\nexcept ZeroDivisionError as e:\n    print("Caught error:", e)\nfinally:\n    print("Cleanup always runs.")`
-          },
-          {
-            level: "intermediate",
-            title: "10. Standard Modules (math, random, json)",
-            desc: "Import built-in modules to add math, randomness, and JSON data parsing without extra code.",
-            code: `import math, random, json\n\nprint("Sqrt 81:", math.sqrt(81))\nprint("Dice roll:", random.randint(1, 6))\n\ndata = json.dumps({"app": "PyPocket", "v": 2})\nprint("JSON:", data)`
-          },
-          {
-            level: "advanced",
-            title: "11. Object-Oriented Programming (Classes & Inheritance)",
-            desc: "Classes bundle data (attributes) and behavior (methods). Child classes inherit and extend parent classes.",
-            code: `class Device:\n    def __init__(self, name):\n        self.name = name\n\n    def info(self):\n        return f"Device: {self.name}"\n\nclass Phone(Device):\n    def call(self, number):\n        return f"{self.name} calling {number}..."\n\np = Phone("Android")\nprint(p.info())\nprint(p.call("101"))`
-          },
-          {
-            level: "advanced",
-            title: "12. Decorators & Generators (yield)",
-            desc: "Decorators wrap functions to add extra behavior. Generators produce values lazily one at a time to save memory.",
-            code: `def announce(fn):\n    def wrapper(*args):\n        print("Running:", fn.__name__)\n        return fn(*args)\n    return wrapper\n\n@announce\ndef add(a, b):\n    return a + b\n\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint("Result:", add(4, 6))\nprint("Fibonacci:", list(fib(7)))`
-          },
-          {
-            level: "advanced",
-            title: "13. File Handling & Context Managers (with)",
-            desc: "The with statement automatically closes files after reading or writing, even if an error occurs.",
-            code: `with open("notes.txt", "w") as f:\n    f.write("Hello PyPocket!\\nLine 2")\n\nwith open("notes.txt", "r") as f:\n    print(f.read())`
-          },
-          {
-            level: "advanced",
-            title: "14. Async Programming (async / await)",
-            desc: "asyncio lets tasks run concurrently without blocking the app—essential for modern networking and apps.",
-            code: `import asyncio\n\nasync def task(name, delay):\n    await asyncio.sleep(delay)\n    print(f"{name} finished after {delay}s")\n\nasync def main():\n    await asyncio.gather(\n        task("Download A", 0.3),\n        task("Download B", 0.1)\n    )\n\nawait main()`
-          }
-        ]
-      },
-      html: {
-        name: "HTML",
-        lessons: [
-          {
-            level: "basic",
-            title: "1. Basic HTML Page Structure",
-            desc: "Every webpage starts with <!DOCTYPE html>, an <html> root, a <head> for metadata/title, and a <body> for visible content.",
-            code: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Hello World!</h1>\n  <p>Welcome to HTML.</p>\n</body>\n</html>`
-          },
-          {
-            level: "basic",
-            title: "2. Headings, Paragraphs & Text Formatting",
-            desc: "Use <h1> to <h6> for headings, <p> for paragraphs, <strong> for bold, <em> for italic, and <br> for line breaks.",
-            code: `<h2>About Coding</h2>\n<p>HTML builds the <strong>structure</strong> of a website.<br>\nIt is <em>easy</em> and <mark>fun</mark> to learn!</p>`
-          },
-          {
-            level: "basic",
-            title: "3. Links & Images",
-            desc: "Use <a href='...'> for clickable links and <img src='...' alt='...'> to display images with accessible fallback text.",
-            code: `<a href="https://python.org" target="_blank">Visit Python.org</a>\n<br><br>\n<img src="https://via.placeholder.com/160x60/2563eb/ffffff?text=HTML5" alt="HTML5 Banner">`
-          },
-          {
-            level: "basic",
-            title: "4. Lists (Unordered & Ordered)",
-            desc: "Use <ul> for bullet points and <ol> for numbered steps. Each item sits inside an <li> tag.",
-            code: `<h3>My Skills</h3>\n<ul>\n  <li>Python</li>\n  <li>HTML</li>\n</ul>\n<h3>Daily Plan</h3>\n<ol>\n  <li>Learn</li>\n  <li>Build</li>\n</ol>`
-          },
-          {
-            level: "intermediate",
-            title: "5. Tables",
-            desc: "Organize rows and columns using <table>, <tr> (row), <th> (header cell), and <td> (data cell).",
-            code: `<table border="1" cellpadding="6" style="border-collapse:collapse; width:100%;">\n  <tr>\n    <th>Language</th>\n    <th>Use</th>\n  </tr>\n  <tr>\n    <td>Python</td>\n    <td>Logic & AI</td>\n  </tr>\n  <tr>\n    <td>HTML</td>\n    <td>Web Pages</td>\n  </tr>\n</table>`
-          },
-          {
-            level: "intermediate",
-            title: "6. Forms, Inputs & Buttons",
-            desc: "Collect user data using <form>, <label>, <input>, <select>, and <button>.",
-            code: `<form onsubmit="event.preventDefault(); alert('Form submitted!');">\n  <label>Name: <input type="text" placeholder="Your name" required></label><br><br>\n  <label>Track:\n    <select>\n      <option>Python</option>\n      <option>Web Dev</option>\n    </select>\n  </label><br><br>\n  <button type="submit">Submit</button>\n</form>`
-          },
-          {
-            level: "intermediate",
-            title: "7. Div, Span, Classes & IDs",
-            desc: "<div> groups block sections and <span> styles inline text. Use id for one unique element and class for reusable styles.",
-            code: `<style>\n  .card { padding: 12px; border: 2px solid #2563eb; border-radius: 8px; }\n  .highlight { color: #e11d48; font-weight: bold; }\n</style>\n<div id="intro" class="card">\n  Build apps with <span class="highlight">HTML + CSS</span>.\n</div>`
-          },
-          {
-            level: "intermediate",
-            title: "8. Semantic HTML5 Tags",
-            desc: "Semantic tags like <header>, <nav>, <main>, <article>, and <footer> make pages clearer for browsers and screen readers.",
-            code: `<header style="background:#0f172a;color:#fff;padding:8px;">My Site</header>\n<main style="padding:10px;">\n  <article>\n    <h3>Semantic HTML</h3>\n    <p>Cleaner code and better SEO.</p>\n  </article>\n</main>\n<footer style="font-size:12px;color:#555;">© 2026 PyPocket</footer>`
-          },
-          {
-            level: "intermediate",
-            title: "9. Media (Audio, Video & Details)",
-            desc: "Embed native audio/video players with controls, or create zero-JS expandable accordions with <details> and <summary>.",
-            code: `<details open>\n  <summary><strong>Click to toggle secret tip</strong></summary>\n  <p>HTML5 has built-in toggles without needing JavaScript!</p>\n</details>\n<progress value="75" max="100"></progress> 75% Done`
-          },
-          {
-            level: "advanced",
-            title: "10. Responsive Flexbox Layout",
-            desc: "Combine HTML with CSS Flexbox (display: flex) to build layouts that adapt smoothly to Android portrait and landscape screens.",
-            code: `<style>\n  .row { display: flex; gap: 8px; flex-wrap: wrap; }\n  .box { flex: 1; min-width: 90px; background: #2563eb; color: #fff; padding: 14px; text-align: center; border-radius: 8px; }\n</style>\n<div class="row">\n  <div class="box">Box 1</div>\n  <div class="box">Box 2</div>\n  <div class="box">Box 3</div>\n</div>`
-          },
-          {
-            level: "advanced",
-            title: "11. Interactive HTML + JavaScript (DOM)",
-            desc: "Use <script> to select elements by ID, listen to clicks, and update the webpage live.",
-            code: `<button id="btn" style="padding:8px 14px;">Clicks: 0</button>\n<script>\n  let n = 0;\n  const btn = document.getElementById("btn");\n  btn.addEventListener("click", () => {\n    n++;\n    btn.textContent = "Clicks: " + n;\n  });\n<\/script>`
-          },
-          {
-            level: "advanced",
-            title: "12. HTML5 Canvas Graphics",
-            desc: "Draw custom 2D shapes, charts, and games directly inside a <canvas> element using JavaScript.",
-            code: `<canvas id="c" width="240" height="110" style="border:1px solid #999;border-radius:6px;"></canvas>\n<script>\n  const ctx = document.getElementById("c").getContext("2d");\n  ctx.fillStyle = "#3b82f6";\n  ctx.fillRect(15, 20, 80, 60);\n  ctx.fillStyle = "#ef4444";\n  ctx.beginPath();\n  ctx.arc(165, 50, 32, 0, Math.PI * 2);\n  ctx.fill();\n<\/script>`
-          },
-          {
-            level: "advanced",
-            title: "13. Accessibility (ARIA), Meta SEO & LocalStorage",
-            desc: "Top-level web apps use viewport meta tags for mobile scaling, aria-label for accessibility, and localStorage to save user data offline.",
-            code: `<input id="note" aria-label="Quick Note" placeholder="Type & save offline..." style="padding:6px;">\n<button onclick="saveNote()" style="padding:6px 10px;">Save</button>\n<p id="out"></p>\n<script>\n  function saveNote() {\n    const val = document.getElementById("note").value;\n    localStorage.setItem("demo_note", val);\n    document.getElementById("out").textContent = "Saved: " + val;\n  }\n<\/script>`
-          }
-        ]
-      }
+    const learnDB = {
+      python: [
+        {
+          id: "py-keywords",
+          icon: "🔑",
+          title: "Keywords",
+          level: "basic",
+          short: "All 35 reserved Python keywords & their exact jobs.",
+          overview: "Keywords are reserved words built into Python's syntax. You cannot use them as variable or function names. Python 3 has 35 standard keywords.",
+          notes: [
+            "Only 3 keywords start with a capital letter: True, False, and None.",
+            "You can inspect all keywords anytime in Python using: import keyword; print(keyword.kwlist)."
+          ],
+          items: [
+            { name: "True / False", desc: "Boolean truth values (1 and 0 internally).", ex: "is_open = True" },
+            { name: "None", desc: "Represents the absence of a value or null.", ex: "result = None" },
+            { name: "and / or / not", desc: "Logical operators to combine or invert conditions.", ex: "if a > 0 and not b:" },
+            { name: "if / elif / else", desc: "Conditional branching based on True/False checks.", ex: "if x > 0: ... elif x == 0: ... else: ..." },
+            { name: "for / while", desc: "Loop constructs for iterating over sequences or conditions.", ex: "for i in range(5): ..." },
+            { name: "break", desc: "Immediately exits the nearest enclosing loop.", ex: "if x == 5: break" },
+            { name: "continue", desc: "Skips the rest of the current loop iteration and jumps to the next.", ex: "if x % 2 == 0: continue" },
+            { name: "pass", desc: "Empty placeholder statement that does nothing (avoids syntax error).", ex: "def todo(): pass" },
+            { name: "def", desc: "Defines a reusable function.", ex: "def add(a, b): return a + b" },
+            { name: "return", desc: "Sends a result back from a function and exits it.", ex: "return total" },
+            { name: "lambda", desc: "Creates a small anonymous one-line function.", ex: "sq = lambda x: x * x" },
+            { name: "yield", desc: "Pauses a generator function and produces values one by one.", ex: "yield item" },
+            { name: "class", desc: "Defines a blueprint (class) for creating objects.", ex: "class Car: pass" },
+            { name: "import / from / as", desc: "Loads modules or specific items and optionally renames them.", ex: "from math import sqrt as s" },
+            { name: "try / except / finally", desc: "Catches and handles runtime errors; finally always executes.", ex: "try: 1/0\nexcept ZeroDivisionError: print('err')" },
+            { name: "raise", desc: "Manually triggers an exception.", ex: "raise ValueError('Invalid age')" },
+            { name: "assert", desc: "Debugging check; raises AssertionError if condition is False.", ex: "assert x > 0, 'Must be positive'" },
+            { name: "with", desc: "Context manager that auto-closes resources like files.", ex: "with open('a.txt') as f: ..." },
+            { name: "in", desc: "Checks membership in a sequence or iterates in a for loop.", ex: "'a' in 'cat'  # True" },
+            { name: "is", desc: "Checks if two variables point to the exact same object in memory.", ex: "x is None" },
+            { name: "del", desc: "Deletes a variable, list item, slice, or dictionary key.", ex: "del my_list[0]" },
+            { name: "global / nonlocal", desc: "Allows modifying variables from global or outer enclosing scopes.", ex: "global counter" },
+            { name: "async / await", desc: "Defines asynchronous coroutines and pauses until tasks finish.", ex: "async def run(): await task()" }
+          ],
+          examples: [
+            {
+              title: "List All 35 Keywords & Test Common Ones",
+              code: `import keyword\n\nprint("Total keywords:", len(keyword.kwlist))\nprint(keyword.kwlist)\n\n# Using in, is, not, None\nval = None\nprint("val is None:", val is None)\nprint("'Py' in 'PyPocket':", "Py" in "PyPocket")`
+            }
+          ]
+        },
+        {
+          id: "py-datatypes",
+          icon: "📦",
+          title: "Variables & Data Types",
+          level: "basic",
+          short: "int, float, complex, bool, bytes & casting functions.",
+          overview: "Python is dynamically typed—variables automatically take the type of the value assigned to them. Everything in Python is an object.",
+          notes: [
+            "Variable names must start with a letter or underscore (_), cannot start with a number, and are case-sensitive.",
+            "Use underscores inside big numbers for readability: population = 1_400_000."
+          ],
+          items: [
+            { name: "int", desc: "Whole numbers of unlimited size (positive or negative).", ex: "x = 42; big = 10_000" },
+            { name: "float", desc: "Decimal / floating-point numbers (64-bit precision).", ex: "pi = 3.14159" },
+            { name: "complex", desc: "Complex numbers with real and imaginary parts (j).", ex: "z = 3 + 4j  # z.real, z.imag" },
+            { name: "str", desc: "Immutable sequence of Unicode text characters.", ex: "msg = 'Hello'" },
+            { name: "bool", desc: "Logical True or False (subclass of int).", ex: "active = True" },
+            { name: "bytes / bytearray", desc: "Raw binary data; bytes is immutable, bytearray is mutable.", ex: "b = b'ABC'" },
+            { name: "type(x)", desc: "Returns the exact data type/class of x.", ex: "type(3.5)  # <class 'float'>" },
+            { name: "isinstance(x, T)", desc: "Returns True if x is an instance of type T (or subclass).", ex: "isinstance(5, int)  # True" },
+            { name: "int() / float() / str() / bool()", desc: "Type-casting constructors to convert between types.", ex: "int('25') + 5  # 30" },
+            { name: "id(x)", desc: "Returns the unique memory address identity of object x.", ex: "id(x)" }
+          ],
+          examples: [
+            {
+              title: "Inspecting Types & Casting Values",
+              code: `a = 10\nb = 3.5\nc = 2 + 5j\ntext = "100"\n\nprint(type(a), type(b), type(c))\nprint("Converted int + float:", int(text) + b)\nprint("Complex real & imag:", c.real, c.imag)\nprint("Is a an int?", isinstance(a, int))`
+            }
+          ]
+        },
+        {
+          id: "py-operators",
+          icon: "➕",
+          title: "Operators",
+          level: "basic",
+          short: "Arithmetic, comparison, logical, bitwise & assignment.",
+          overview: "Operators perform math, comparisons, bit manipulation, assignments, and membership tests on values and variables.",
+          notes: [
+            "Precedence (highest to lowest): () → ** → * / // % → + - → comparisons → not → and → or.",
+            "Python supports chained comparisons: 10 < x < 20."
+          ],
+          items: [
+            { name: "+  -  *  /", desc: "Addition, subtraction, multiplication, true float division.", ex: "7 / 2  # 3.5" },
+            { name: "//  %  **", desc: "Floor division (quotient), modulus (remainder), exponent (power).", ex: "7 // 2 == 3, 7 % 2 == 1, 2 ** 3 == 8" },
+            { name: "==  !=  <  >  <=  >=", desc: "Comparison operators returning True or False.", ex: "5 != 3  # True" },
+            { name: "=  +=  -=  *=  /=  //=  %=  **=", desc: "Assignment & shorthand compound update operators.", ex: "x += 5  # same as x = x + 5" },
+            { name: "and  or  not", desc: "Logical boolean operators (short-circuit evaluation).", ex: "age >= 18 and has_id" },
+            { name: "&  |  ^  ~  <<  >>", desc: "Bitwise AND, OR, XOR, NOT, left shift, right shift.", ex: "5 & 3 == 1, 1 << 3 == 8" },
+            { name: "in / not in", desc: "Membership test in strings, lists, tuples, sets, dict keys.", ex: "3 in [1, 2, 3]  # True" },
+            { name: "is / is not", desc: "Identity test (same object in memory, not just equal value).", ex: "a is b" },
+            { name: ":= (Walrus)", desc: "Assigns and returns a value inside an expression (Python 3.8+).", ex: "if (n := len(arr)) > 3: print(n)" }
+          ],
+          examples: [
+            {
+              title: "Arithmetic, Bitwise & Walrus Operator",
+              code: `x, y = 17, 5\nprint("Div:", x / y, "| Floor:", x // y, "| Mod:", x % y, "| Pow:", 2 ** 8)\nprint("Bitwise 6 & 3:", 6 & 3, "| 6 | 3:", 6 | 3, "| 1 << 4:", 1 << 4)\n\nitems = [10, 20, 30, 40]\nif (count := len(items)) > 2:\n    print(f"List has {count} items")`
+            }
+          ]
+        },
+        {
+          id: "py-strings",
+          icon: "🔤",
+          title: "Strings & Methods",
+          level: "basic",
+          short: "Slicing, f-strings & all 22 essential string methods.",
+          overview: "Strings (str) are immutable sequences of characters. Every string method returns a NEW modified string without changing the original.",
+          notes: [
+            "Indexing starts at 0 from the left and -1 from the right.",
+            "Slicing syntax: s[start:stop:step]. Reverse any string using s[::-1]."
+          ],
+          items: [
+            { name: "s[a:b:c]", desc: "Slices characters from index a up to (not including) b by step c.", ex: "'Python'[::-1]  # 'nohtyP'" },
+            { name: "f'{var:.2f}'", desc: "f-string: embeds expressions and formatting cleanly inside text.", ex: "f'Pi is {3.14159:.2f}'" },
+            { name: "s.upper() / s.lower()", desc: "Converts all characters to UPPERCASE or lowercase.", ex: "'Hi'.upper()  # 'HI'" },
+            { name: "s.title() / s.capitalize()", desc: "title() capitalizes every word; capitalize() only the first letter.", ex: "'hi all'.title()  # 'Hi All'" },
+            { name: "s.swapcase()", desc: "Flips uppercase to lowercase and vice versa.", ex: "'PyThon'.swapcase()  # 'pYtHON'" },
+            { name: "s.strip() / lstrip() / rstrip()", desc: "Removes whitespace (or given chars) from both, left, or right ends.", ex: "'  hi  '.strip()  # 'hi'" },
+            { name: "s.replace(old, new, n)", desc: "Replaces occurrences of old substring with new (optional max count n).", ex: "'cat'.replace('c', 'b')  # 'bat'" },
+            { name: "s.split(sep) / rsplit()", desc: "Splits string into a list using separator (default: whitespace).", ex: "'a,b,c'.split(',')  # ['a','b','c']" },
+            { name: "sep.join(iterable)", desc: "Joins a list/tuple of strings into one string using sep.", ex: "'-'.join(['a','b'])  # 'a-b'" },
+            { name: "s.find(sub) / rfind(sub)", desc: "Returns lowest/highest index of sub, or -1 if not found (safe).", ex: "'hello'.find('l')  # 2" },
+            { name: "s.index(sub)", desc: "Like find(), but raises ValueError if sub is not found.", ex: "'hello'.index('e')  # 1" },
+            { name: "s.count(sub)", desc: "Counts non-overlapping occurrences of substring sub.", ex: "'banana'.count('a')  # 3" },
+            { name: "s.startswith() / endswith()", desc: "Checks if string begins or ends with a prefix/suffix (or tuple).", ex: "'main.py'.endswith('.py')  # True" },
+            { name: "s.isalpha() / isdigit() / isalnum()", desc: "Checks if all chars are letters, digits, or letters+digits.", ex: "'123'.isdigit()  # True" },
+            { name: "s.isspace() / isupper() / islower()", desc: "Checks if string is all spaces, all uppercase, or all lowercase.", ex: "'   '.isspace()  # True" },
+            { name: "s.zfill(width)", desc: "Pads numeric string on the left with zeros to reach width.", ex: "'42'.zfill(5)  # '00042'" },
+            { name: "s.center(w) / ljust(w) / rjust(w)", desc: "Aligns string inside a field of width w.", ex: "'Hi'.center(6, '-')  # '--Hi--'" },
+            { name: "s.splitlines()", desc: "Splits multi-line text into a list of individual lines.", ex: "'a\\nb'.splitlines()  # ['a','b']" },
+            { name: "s.removeprefix() / removesuffix()", desc: "Cleanly strips an exact prefix or suffix if present (Python 3.9+).", ex: "'test.py'.removesuffix('.py')" }
+          ],
+          examples: [
+            {
+              title: "String Slicing & Methods Playground",
+              code: `text = "  python programming 101  "\nclean = text.strip()\n\nprint("Title:", clean.title())\nprint("Reversed:", clean[::-1])\nprint("Words:", clean.split())\nprint("Joined:", "-".join(clean.split()))\nprint("Count 'p':", clean.count("p"))\nprint("Replace:", clean.replace("101", "Pro"))\nprint("Ends with 101?", clean.endswith("101"))`
+            }
+          ]
+        },
+        {
+          id: "py-lists",
+          icon: "📋",
+          title: "Lists & Methods",
+          level: "basic",
+          short: "Mutable ordered arrays, ALL 11 list methods & comprehensions.",
+          overview: "Lists ([...]) are ordered, changeable (mutable) collections that allow duplicate items and mixed data types.",
+          notes: [
+            "Assigning b = a does NOT copy a list; both point to the same list. Use b = a.copy() or a[:].",
+            "Methods like append(), sort(), and reverse() modify the list in-place and return None."
+          ],
+          items: [
+            { name: "list.append(x)", desc: "Adds a single element x to the very end of the list.", ex: "a = [1, 2]; a.append(3)  # [1,2,3]" },
+            { name: "list.extend(iterable)", desc: "Appends all items from another list/tuple/iterable to the end.", ex: "a.extend([4, 5])" },
+            { name: "list.insert(i, x)", desc: "Inserts item x at exact index i, shifting elements right.", ex: "a.insert(0, 99)" },
+            { name: "list.remove(x)", desc: "Removes the FIRST occurrence of value x (raises ValueError if missing).", ex: "a.remove(2)" },
+            { name: "list.pop(i=-1)", desc: "Removes AND returns item at index i (default: last item).", ex: "last = a.pop()" },
+            { name: "list.clear()", desc: "Removes all elements from the list, leaving [].", ex: "a.clear()" },
+            { name: "list.index(x, start, end)", desc: "Returns index of first occurrence of x.", ex: "[10,20,30].index(20)  # 1" },
+            { name: "list.count(x)", desc: "Returns how many times value x appears in the list.", ex: "[1,2,2,3].count(2)  # 2" },
+            { name: "list.sort(key=None, reverse=False)", desc: "Sorts the list IN-PLACE (ascending by default).", ex: "nums.sort(reverse=True)" },
+            { name: "list.reverse()", desc: "Reverses the order of elements IN-PLACE.", ex: "nums.reverse()" },
+            { name: "list.copy()", desc: "Returns a shallow independent copy of the list.", ex: "b = a.copy()" },
+            { name: "len() / min() / max() / sum()", desc: "Built-ins for length, smallest, largest, and total sum.", ex: "sum([1, 2, 3])  # 6" },
+            { name: "sorted(list)", desc: "Returns a NEW sorted list without modifying the original.", ex: "s = sorted(nums)" },
+            { name: "[expr for x in iter if cond]", desc: "List comprehension: builds a new list concisely.", ex: "[x*x for x in range(5)]" }
+          ],
+          examples: [
+            {
+              title: "All List Operations & Comprehensions",
+              code: `nums = [40, 10, 30, 10]\nnums.append(50)\nnums.insert(1, 20)\nnums.extend([60, 70])\nprint("After adds:", nums)\n\npopped = nums.pop()\nnums.remove(10)  # removes first 10\nnums.sort()\nprint("Popped:", popped, "| Sorted:", nums)\nprint("Count of 10:", nums.count(10), "| Sum:", sum(nums))\n\n# Comprehension\nbig = [n for n in nums if n >= 30]\nprint("Filtered >= 30:", big)`
+            }
+          ]
+        },
+        {
+          id: "py-tuples",
+          icon: "🔒",
+          title: "Tuples & Functions",
+          level: "basic",
+          short: "Immutability, ALL tuple methods, built-ins & unpacking.",
+          overview: "Tuples ((...)) are ordered, IMMUTABLE (unchangeable) sequences. Once created, you cannot add, remove, or change elements. Because they are immutable, tuples use less memory, are faster than lists, and can be used as dictionary keys or set elements.",
+          notes: [
+            "A single-element tuple MUST have a trailing comma: t = (5,) is a tuple, while (5) is just an int!",
+            "Tuples only have 2 built-in methods (count and index) because methods that change data (like append/sort) are forbidden.",
+            "To modify a tuple, convert it to a list, edit it, and convert back with tuple()."
+          ],
+          items: [
+            { name: "t.count(x)", desc: "Tuple method: returns how many times value x occurs in the tuple.", ex: "(1, 2, 2, 3).count(2)  # 2" },
+            { name: "t.index(x, start, end)", desc: "Tuple method: returns index of first occurrence of x (raises ValueError if missing).", ex: "('a', 'b', 'c').index('b')  # 1" },
+            { name: "len(t)", desc: "Returns the total number of items in the tuple.", ex: "len((10, 20, 30))  # 3" },
+            { name: "max(t) / min(t)", desc: "Returns the largest or smallest element in the tuple.", ex: "max((4, 9, 2))  # 9" },
+            { name: "sum(t)", desc: "Adds all numeric elements in the tuple.", ex: "sum((10, 20, 30))  # 60" },
+            { name: "sorted(t, reverse=False)", desc: "Returns a NEW sorted LIST from the tuple's items.", ex: "sorted((3, 1, 2))  # [1, 2, 3]" },
+            { name: "tuple(iterable)", desc: "Constructor that converts a list, string, or range into a tuple.", ex: "tuple([1, 2, 3])  # (1, 2, 3)" },
+            { name: "any(t) / all(t)", desc: "any(): True if at least one item is truthy. all(): True if every item is truthy.", ex: "all((1, True, 'ok'))  # True" },
+            { name: "enumerate(t)", desc: "Yields (index, value) pairs when looping over a tuple.", ex: "for i, v in enumerate(t): ..." },
+            { name: "zip(t1, t2)", desc: "Pairs corresponding elements from two tuples into tuples.", ex: "list(zip((1,2), ('a','b')))" },
+            { name: "t1 + t2  /  t * n", desc: "Concatenates two tuples or repeats a tuple n times (creates a new tuple).", ex: "(1, 2) * 3  # (1,2,1,2,1,2)" },
+            { name: "x in t", desc: "Checks whether value x exists inside tuple t.", ex: "20 in (10, 20)  # True" },
+            { name: "Unpacking (a, *b, c = t)", desc: "Assigns tuple elements directly to variables; * collects leftovers as a list.", ex: "first, *mid, last = (1, 2, 3, 4)" },
+            { name: "collections.namedtuple", desc: "Creates readable tuples whose fields can be accessed by name like Point.x.", ex: "Point = namedtuple('Point', 'x y')" }
+          ],
+          examples: [
+            {
+              title: "Every Tuple Method, Built-in Function & Unpacking",
+              code: `t = (15, 30, 15, 45, 10)\n\n# 1. Both Tuple Methods\nprint("count(15):", t.count(15))\nprint("index(45):", t.index(45))\n\n# 2. Built-in Functions on Tuples\nprint("len:", len(t), "| min:", min(t), "| max:", max(t), "| sum:", sum(t))\nprint("sorted (returns list):", sorted(t))\n\n# 3. Single-item tuple & Unpacking\nsingle = (99,)\nfirst, *middle, last = t\nprint("Single type:", type(single), "| Unpacked:", first, middle, last)\n\n# 4. Modifying via list conversion\ntemp = list(t)\ntemp.append(60)\nt_updated = tuple(temp)\nprint("Updated tuple:", t_updated)`
+            }
+          ]
+        },
+        {
+          id: "py-sets",
+          icon: "⭕",
+          title: "Sets & Methods",
+          level: "intermediate",
+          short: "Unique unordered collections & ALL set math methods.",
+          overview: "Sets ({...}) store unique, unordered, hashable elements. Duplicates are removed automatically and membership checks (x in s) are ultra-fast O(1).",
+          notes: [
+            "An empty set MUST be created with set(), because {} creates an empty dictionary.",
+            "frozenset() creates an immutable set that can be used as a dictionary key."
+          ],
+          items: [
+            { name: "s.add(x)", desc: "Adds a single element x to the set (ignored if already present).", ex: "s.add(4)" },
+            { name: "s.update(iter)", desc: "Adds multiple elements from any list, tuple, or set.", ex: "s.update([5, 6])" },
+            { name: "s.remove(x)", desc: "Removes x; raises KeyError if x is not found.", ex: "s.remove(4)" },
+            { name: "s.discard(x)", desc: "Removes x safely; does NOTHING if x is missing (no error).", ex: "s.discard(99)" },
+            { name: "s.pop()", desc: "Removes and returns an arbitrary element from the set.", ex: "item = s.pop()" },
+            { name: "s.clear() / s.copy()", desc: "clear() empties the set; copy() returns a shallow copy.", ex: "s2 = s.copy()" },
+            { name: "s1.union(s2)  or  s1 | s2", desc: "Returns a new set with ALL elements from both sets.", ex: "{1,2} | {2,3}  # {1,2,3}" },
+            { name: "s1.intersection(s2)  or  s1 & s2", desc: "Returns elements COMMON to both sets.", ex: "{1,2} & {2,3}  # {2}" },
+            { name: "s1.difference(s2)  or  s1 - s2", desc: "Returns elements in s1 that are NOT in s2.", ex: "{1,2} - {2,3}  # {1}" },
+            { name: "s1.symmetric_difference(s2)  or  ^", desc: "Returns elements in either set, but NOT in both.", ex: "{1,2} ^ {2,3}  # {1,3}" },
+            { name: "s1.issubset(s2)  or  <=", desc: "True if every element of s1 is inside s2.", ex: "{1,2}.issubset({1,2,3})" },
+            { name: "s1.issuperset(s2)  or  >=", desc: "True if s1 contains all elements of s2.", ex: "{1,2,3}.issuperset({1})" },
+            { name: "s1.isdisjoint(s2)", desc: "True if the two sets have ZERO elements in common.", ex: "{1,2}.isdisjoint({3,4})" }
+          ],
+          examples: [
+            {
+              title: "Set Math & Deduplication",
+              code: `raw = [1, 2, 2, 3, 4, 4, 5]\nunique = set(raw)\nprint("Unique:", unique)\n\na = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint("Union (a | b):", a | b)\nprint("Intersection (a & b):", a & b)\nprint("Difference (a - b):", a - b)\nprint("Symmetric Diff (a ^ b):", a ^ b)\n\na.add(10)\na.discard(999)  # safe, no error\nprint("Modified a:", a)`
+            }
+          ]
+        },
+        {
+          id: "py-dicts",
+          icon: "📖",
+          title: "Dictionaries & Methods",
+          level: "intermediate",
+          short: "Key-value maps, ALL 11 dict methods & dict comprehensions.",
+          overview: "Dictionaries ({key: value}) map unique immutable keys to values. Since Python 3.7, dictionaries preserve insertion order and provide O(1) instant key lookup.",
+          notes: [
+            "Use d.get('key', default) instead of d['key'] to avoid KeyError when a key might not exist.",
+            "Merge two dicts cleanly in Python 3.9+ using d3 = d1 | d2."
+          ],
+          items: [
+            { name: "d.get(key, default=None)", desc: "Safely returns value for key, or default if key is missing.", ex: "user.get('age', 0)" },
+            { name: "d.keys()", desc: "Returns a dynamic view of all keys in the dictionary.", ex: "list(d.keys())" },
+            { name: "d.values()", desc: "Returns a dynamic view of all values in the dictionary.", ex: "list(d.values())" },
+            { name: "d.items()", desc: "Returns a view of (key, value) tuple pairs for looping.", ex: "for k, v in d.items(): ..." },
+            { name: "d.update(other)", desc: "Updates existing keys and adds new key-value pairs from other.", ex: "d.update({'city': 'Varanasi'})" },
+            { name: "d.pop(key, default)", desc: "Removes key and returns its value (or default if given).", ex: "val = d.pop('age', None)" },
+            { name: "d.popitem()", desc: "Removes and returns the LAST inserted (key, value) pair.", ex: "k, v = d.popitem()" },
+            { name: "d.setdefault(key, default)", desc: "Returns value if key exists; otherwise inserts key with default.", ex: "d.setdefault('score', 0)" },
+            { name: "d.clear() / d.copy()", desc: "Empties the dict or creates a shallow copy.", ex: "clone = d.copy()" },
+            { name: "dict.fromkeys(keys, val)", desc: "Class method that builds a new dict with all keys set to val.", ex: "dict.fromkeys(['a','b'], 0)" },
+            { name: "d1 | d2", desc: "Merges two dictionaries into a new dictionary (d2 overrides d1).", ex: "merged = d1 | d2" },
+            { name: "{k: v for k, v in ...}", desc: "Dictionary comprehension for transforming/filtering maps.", ex: "{x: x*x for x in range(4)}" }
+          ],
+          examples: [
+            {
+              title: "Dictionary Methods & Merging",
+              code: `student = {"name": "Aarav", "grade": 10}\nstudent["marks"] = 94\nstudent.update({"school": "RSBVP", "grade": 11})\n\nprint("Safe get:", student.get("phone", "Not set"))\nprint("Keys:", list(student.keys()))\nfor k, v in student.items():\n    print(f"  {k} => {v}")\n\nsquares = {n: n**2 for n in range(1, 6)}\nprint("Squares dict:", squares)`
+            }
+          ]
+        },
+        {
+          id: "py-conditionals",
+          icon: "🔀",
+          title: "Conditionals & Match",
+          level: "basic",
+          short: "if / elif / else, ternary expressions & match-case.",
+          overview: "Conditionals let your program choose different paths based on truthy or falsy expressions. Python treats 0, '', [], (), {}, set(), and None as False.",
+          notes: [
+            "Always end if, elif, else, match, and case lines with a colon (:) and indent the block by 4 spaces.",
+            "Python 3.10 introduced structural pattern matching with match / case."
+          ],
+          items: [
+            { name: "if cond:", desc: "Executes the indented block only when cond evaluates to True.", ex: "if temp > 35: print('Hot')" },
+            { name: "elif cond:", desc: "Short for 'else if'—checked only if all previous conditions were False.", ex: "elif temp > 20: print('Warm')" },
+            { name: "else:", desc: "Fallback block that runs when no prior if/elif matched.", ex: "else: print('Cool')" },
+            { name: "A if cond else B", desc: "One-line ternary expression returning A when True else B.", ex: "status = 'Pass' if m >= 33 else 'Fail'" },
+            { name: "match val: case ...:", desc: "Clean multi-way pattern matcher; case _: acts as default wildcard.", ex: "match cmd:\n    case 'start': ...\n    case _: ..." }
+          ],
+          examples: [
+            {
+              title: "if/elif/else, Ternary & match-case",
+              code: `marks = 82\nresult = "Pass" if marks >= 33 else "Fail"\nprint("Status:", result)\n\ncmd = "run"\nmatch cmd:\n    case "start" | "run":\n        print("Executing program...")\n    case "stop":\n        print("Stopped.")\n    case _:\n        print("Unknown command")`
+            }
+          ]
+        },
+        {
+          id: "py-loops",
+          icon: "🔁",
+          title: "Loops & Iteration",
+          level: "basic",
+          short: "for, while, range, break, continue, else, enumerate & zip.",
+          overview: "Loops repeat blocks of code. Use for when iterating over a known sequence or count, and while when repeating until a condition changes.",
+          notes: [
+            "A loop's optional else: block runs ONLY if the loop finished normally without hitting a break statement.",
+            "Never modify a list's length while looping directly over it—iterate over a copy instead."
+          ],
+          items: [
+            { name: "for x in iterable:", desc: "Iterates directly over items of a list, tuple, string, dict, or range.", ex: "for ch in 'ABC': print(ch)" },
+            { name: "while condition:", desc: "Repeats as long as condition stays True (update variables to avoid infinite loops).", ex: "while n > 0: n -= 1" },
+            { name: "range(start, stop, step)", desc: "Generates numbers from start up to stop-1 by step (lazy, memory-safe).", ex: "range(2, 10, 2)  # 2,4,6,8" },
+            { name: "break", desc: "Exits the loop immediately (skips loop's else block too).", ex: "if found: break" },
+            { name: "continue", desc: "Skips remaining lines of this cycle and moves to the next iteration.", ex: "if i == 3: continue" },
+            { name: "for/while ... else:", desc: "Runs once after loop finishes ONLY if break was never triggered.", ex: "for x in arr:\n    if x == target: break\nelse:\n    print('Not found')" },
+            { name: "enumerate(iter, start=0)", desc: "Loops with both index counter and item at the same time.", ex: "for i, val in enumerate(['a','b'], 1):" },
+            { name: "zip(iter1, iter2)", desc: "Loops over two or more sequences side by side in lockstep.", ex: "for n, s in zip(names, scores):" }
+          ],
+          examples: [
+            {
+              title: "range, enumerate, zip & Loop-Else Search",
+              code: `names = ["Riya", "Kabir", "Meera"]\nscores = [91, 85, 98]\n\nfor rank, (name, score) in enumerate(zip(names, scores), 1):\n    print(f"{rank}. {name}: {score}")\n\n# Prime check using for-else\nn = 29\nfor d in range(2, int(n**0.5) + 1):\n    if n % d == 0:\n        print(n, "is not prime")\n        break\nelse:\n    print(n, "is PRIME!")`
+            }
+          ]
+        },
+        {
+          id: "py-functions",
+          icon: "⚙️",
+          title: "Functions & Scope",
+          level: "intermediate",
+          short: "def, *args, **kwargs, lambda, recursion, closures & LEGB.",
+          overview: "Functions organize code into reusable blocks. Python functions are first-class objects—they can be passed as arguments, returned from other functions, and stored in lists.",
+          notes: [
+            "Avoid mutable defaults like def f(items=[]):—use def f(items=None): and set items = [] inside.",
+            "Scope lookup order is LEGB: Local → Enclosing → Global → Built-in."
+          ],
+          items: [
+            { name: "def name(params):", desc: "Declares a function. Returns None automatically if no return is hit.", ex: "def greet(name='User'): return f'Hi {name}'" },
+            { name: "*args", desc: "Collects any extra positional arguments into a TUPLE.", ex: "def add_all(*nums): return sum(nums)" },
+            { name: "**kwargs", desc: "Collects any extra keyword arguments into a DICTIONARY.", ex: "def profile(**info): print(info)" },
+            { name: "lambda args: expr", desc: "Anonymous single-expression function often used with sort/map/filter.", ex: "sorted(words, key=lambda w: len(w))" },
+            { name: "Recursion", desc: "A function calling itself with a base case to stop.", ex: "def fact(n): return 1 if n<=1 else n*fact(n-1)" },
+            { name: "global / nonlocal", desc: "Lets a function rebind a module-level or outer-function variable.", ex: "nonlocal count; count += 1" },
+            { name: "Type Hints (->)", desc: "Optional annotations documenting expected parameter and return types.", ex: "def area(r: float) -> float: ..." }
+          ],
+          examples: [
+            {
+              title: "*args, **kwargs, Recursion & Closure",
+              code: `def summary(title, *scores, **meta):\n    avg = sum(scores) / len(scores)\n    print(f"{title} | Avg: {avg:.1f} | Meta: {meta}")\n\nsummary("Math Test", 88, 92, 95, term="Final", year=2026)\n\ndef factorial(n):\n    return 1 if n <= 1 else n * factorial(n - 1)\n\nprint("5! =", factorial(5))`
+            }
+          ]
+        },
+        {
+          id: "py-builtins",
+          icon: "🧰",
+          title: "Built-in Functions",
+          level: "intermediate",
+          short: "Essential always-available Python functions (no import needed).",
+          overview: "Python provides over 65 built-in functions ready to use anywhere without importing any module.",
+          notes: [
+            "Never name a variable list, str, sum, max, or id—it hides the built-in function!"
+          ],
+          items: [
+            { name: "print(*objs, sep=' ', end='\\n')", desc: "Outputs text; customize separator and ending character.", ex: "print(1, 2, 3, sep='-')" },
+            { name: "input(prompt)", desc: "Reads a line of text from the user as a string.", ex: "name = input('Name: ')" },
+            { name: "abs(x) / round(x, n)", desc: "Absolute value and rounding to n decimal places.", ex: "abs(-9) == 9, round(3.1416, 2) == 3.14" },
+            { name: "pow(a, b, mod) / divmod(a, b)", desc: "Power (with optional modulo); divmod returns (a//b, a%b).", ex: "divmod(17, 5)  # (3, 2)" },
+            { name: "map(fn, iter)", desc: "Applies function fn to every item lazily.", ex: "list(map(int, ['1','2']))" },
+            { name: "filter(fn, iter)", desc: "Keeps only items where fn(item) returns True.", ex: "list(filter(lambda x: x>0, [-1,2,3]))" },
+            { name: "reversed(seq)", desc: "Returns a reverse iterator over a sequence.", ex: "list(reversed([1,2,3]))" },
+            { name: "ord(ch) / chr(code)", desc: "Converts character to Unicode integer and vice versa.", ex: "ord('A') == 65, chr(65) == 'A'" },
+            { name: "bin() / oct() / hex()", desc: "Converts an integer to binary, octal, or hexadecimal string.", ex: "bin(10)  # '0b1010'" },
+            { name: "dir(obj) / help(obj)", desc: "Lists all attributes/methods of an object or prints its documentation.", ex: "dir(tuple)" },
+            { name: "eval(expr) / exec(code)", desc: "Evaluates a Python expression string or runs dynamic statements.", ex: "eval('2 + 3 * 4')  # 14" }
+          ],
+          examples: [
+            {
+              title: "map, filter, divmod, bin & ord/chr",
+              code: `nums = [-5, 3, -1, 8, 12]\npositives = list(filter(lambda x: x > 0, nums))\ndoubled = list(map(lambda x: x * 2, positives))\n\nprint("Positives:", positives)\nprint("Doubled:", doubled)\nprint("divmod(23, 5):", divmod(23, 5))\nprint("255 in bin/hex:", bin(255), hex(255))\nprint("ord('Z'):", ord('Z'), "| chr(97):", chr(97))`
+            }
+          ]
+        },
+        {
+          id: "py-oop",
+          icon: "🏗️",
+          title: "OOP (Classes & Objects)",
+          level: "advanced",
+          short: "Classes, __init__, inheritance, super, @property & dunder methods.",
+          overview: "Object-Oriented Programming models real-world entities using classes (blueprints) and objects (instances) supporting Encapsulation, Inheritance, and Polymorphism.",
+          notes: [
+            "self always refers to the current instance object and must be the first parameter of instance methods.",
+            "Double underscore (__secret) triggers name mangling for private attributes."
+          ],
+          items: [
+            { name: "class Name:", desc: "Defines a new class blueprint.", ex: "class Sensor: ..." },
+            { name: "__init__(self, ...)", desc: "Constructor method called automatically when creating an object.", ex: "def __init__(self, pin): self.pin = pin" },
+            { name: "class Child(Parent):", desc: "Inheritance: Child gets all methods/attributes of Parent.", ex: "class Dog(Animal): ..." },
+            { name: "super()", desc: "Calls a method (usually __init__) from the parent class.", ex: "super().__init__(name)" },
+            { name: "@staticmethod", desc: "Utility method inside a class that needs neither self nor cls.", ex: "@staticmethod\ndef c_to_f(c): return c*1.8+32" },
+            { name: "@classmethod", desc: "Receives the class (cls) as first arg; great for factory constructors.", ex: "@classmethod\ndef from_str(cls, s): ..." },
+            { name: "@property", desc: "Lets a method be read/validated like a normal attribute.", ex: "@property\ndef area(self): return self.r**2" },
+            { name: "__str__ / __repr__", desc: "Controls how print(obj) and debug repr(obj) display your object.", ex: "def __str__(self): return f'Box({self.w})'" },
+            { name: "__len__ / __add__ / __eq__", desc: "Operator overloading: makes len(obj), obj1 + obj2, and == work.", ex: "def __add__(self, other): ..." }
+          ],
+          examples: [
+            {
+              title: "Inheritance, @property & Operator Overloading",
+              code: `class Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    @property\n    def length(self):\n        return (self.x**2 + self.y**2) ** 0.5\n\n    def __add__(self, other):\n        return Vector(self.x + other.x, self.y + other.y)\n\n    def __str__(self):\n        return f"Vector({self.x}, {self.y})"\n\nv1 = Vector(3, 4)\nv2 = Vector(1, 2)\nv3 = v1 + v2\nprint("v1 + v2 =", v3)\nprint("Length of v1:", v1.length)`
+            }
+          ]
+        },
+        {
+          id: "py-advanced",
+          icon: "🚀",
+          title: "Exceptions, Files & Advanced",
+          level: "advanced",
+          short: "try/except, file modes, decorators, generators, async & modules.",
+          overview: "Master production Python: safe error handling, file I/O, decorators, memory-efficient generators, async/await, and key standard library modules.",
+          notes: [
+            "Always catch specific exceptions (like ValueError, ZeroDivisionError) rather than a bare except:.",
+            "Always open files with 'with open(...) as f:' so they close automatically."
+          ],
+          items: [
+            { name: "try / except / else / finally", desc: "else runs if no error occurred; finally always runs for cleanup.", ex: "try: ...\nexcept ValueError as e: ..." },
+            { name: "open(file, mode)", desc: "Modes: 'r' read, 'w' overwrite, 'a' append, 'x' create, 'b' binary, '+' read/write.", ex: "with open('log.txt', 'w') as f: f.write('Hi')" },
+            { name: "f.read() / readline() / readlines()", desc: "Reads whole file, one single line, or a list of all lines.", ex: "lines = f.readlines()" },
+            { name: "Decorators (@fn)", desc: "Functions that wrap another function to log, time, or modify it.", ex: "@timer\ndef work(): ..." },
+            { name: "Generators (yield)", desc: "Produces items one at a time on demand instead of storing huge lists.", ex: "def count(n):\n    for i in range(n): yield i" },
+            { name: "async def / await", desc: "Runs I/O tasks concurrently using the asyncio event loop.", ex: "await asyncio.sleep(0.2)" },
+            { name: "math / random / datetime", desc: "Standard modules for trigonometry, random choices, and dates/times.", ex: "import math, random, datetime" },
+            { name: "json / re / collections", desc: "JSON parsing, Regular Expressions, Counter, defaultdict, deque.", ex: "from collections import Counter" }
+          ],
+          examples: [
+            {
+              title: "Files, Generator, Counter & Error Handling",
+              code: `from collections import Counter\n\n# 1. File I/O\nwith open("demo.txt", "w") as f:\n    f.write("python html python code html python")\n\nwith open("demo.txt", "r") as f:\n    words = f.read().split()\n\nprint("Word frequencies:", Counter(words))\n\n# 2. Generator\ndef squares_gen(n):\n    for i in range(1, n + 1):\n        yield i * i\n\nprint("Generated squares:", list(squares_gen(6)))`
+            }
+          ]
+        }
+      ],
+
+      html: [
+        {
+          id: "html-structure",
+          icon: "📄",
+          title: "Document & Meta Tags",
+          level: "basic",
+          short: "DOCTYPE, html, head, meta viewport, link, script & body.",
+          overview: "Every HTML5 webpage follows a tree structure (DOM) with a <head> containing invisible configuration/metadata and a <body> containing everything visible on screen.",
+          notes: [
+            "Always include <meta name='viewport' content='width=device-width, initial-scale=1.0'> so pages scale properly on Android phones.",
+            "HTML comments use <!-- comment --> and are hidden from users."
+          ],
+          items: [
+            { name: "<!DOCTYPE html>", desc: "Tells the browser to render the page in modern HTML5 standards mode.", ex: "<!DOCTYPE html>" },
+            { name: "<html lang='en'>", desc: "Root container of the entire page; lang helps screen readers & SEO.", ex: "<html lang='en'>...</html>" },
+            { name: "<head>", desc: "Holds title, meta tags, CSS links, favicon, and manifest.", ex: "<head><title>App</title></head>" },
+            { name: "<meta charset='UTF-8'>", desc: "Enables all international characters and emojis.", ex: "<meta charset='UTF-8'>" },
+            { name: "<meta name='viewport'>", desc: "Controls mobile screen zoom and responsive width.", ex: "<meta name='viewport' content='width=device-width, initial-scale=1.0'>" },
+            { name: "<title>", desc: "Sets the browser tab title and bookmark name.", ex: "<title>My Website</title>" },
+            { name: "<link>", desc: "Connects external CSS stylesheets, icons, or PWA manifest.json.", ex: "<link rel='stylesheet' href='style.css'>" },
+            { name: "<style> / <script>", desc: "Embeds internal CSS rules or JavaScript code.", ex: "<script src='app.js' defer><\/script>" },
+            { name: "<body>", desc: "Contains all visible text, images, buttons, and layouts.", ex: "<body><h1>Hello</h1></body>" }
+          ],
+          examples: [
+            {
+              title: "Complete Modern HTML5 Boilerplate",
+              code: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Starter Page</title>\n</head>\n<body style="font-family:sans-serif; padding:12px;">\n  <h2>HTML5 Boilerplate Ready!</h2>\n  <p>Properly configured for mobile & desktop.</p>\n</body>\n</html>`
+            }
+          ]
+        },
+        {
+          id: "html-text",
+          icon: "✍️",
+          title: "Text & Formatting",
+          level: "basic",
+          short: "Headings h1–h6, paragraphs, bold, italic, code, quotes & pre.",
+          overview: "HTML provides semantic tags for headings, paragraphs, emphasis, math super/subscripts, and code snippets.",
+          notes: [
+            "Use <h1> only once per page for the main title, and do not skip heading levels (h1 → h2 → h3).",
+            "Prefer <strong> and <em> over <b> and <i> when emphasizing meaning."
+          ],
+          items: [
+            { name: "<h1> to <h6>", desc: "Six levels of section headings (h1 largest/most important, h6 smallest).", ex: "<h1>Main Title</h1>" },
+            { name: "<p>", desc: "Block-level paragraph with automatic vertical spacing.", ex: "<p>First paragraph.</p>" },
+            { name: "<br> / <hr>", desc: "<br> inserts a line break; <hr> draws a thematic horizontal divider line.", ex: "Line 1<br>Line 2<hr>" },
+            { name: "<strong> / <b>", desc: "Bold text; <strong> marks strong semantic importance.", ex: "<strong>Important!</strong>" },
+            { name: "<em> / <i>", desc: "Italic text; <em> marks spoken stress/emphasis.", ex: "<em>Really</em> fast" },
+            { name: "<mark> / <small> / <u>", desc: "Highlighted text, fine-print small text, and underlined text.", ex: "<mark>Key term</mark>" },
+            { name: "<del> / <ins>", desc: "Strikethrough deleted text and underlined inserted text.", ex: "<del>Rs. 500</del> <ins>Rs. 350</ins>" },
+            { name: "<sub> / <sup>", desc: "Subscript (chemistry H2O) and superscript (powers x2).", ex: "H<sub>2</sub>O and x<sup>2</sup>" },
+            { name: "<code> / <pre> / <kbd>", desc: "Inline code, preformatted whitespace block, and keyboard key.", ex: "Press <kbd>Enter</kbd>" },
+            { name: "<blockquote> / <q> / <abbr>", desc: "Block quote, inline quote, and abbreviation with tooltip title.", ex: "<abbr title='HyperText Markup Language'>HTML</abbr>" }
+          ],
+          examples: [
+            {
+              title: "Text Formatting Showcase",
+              code: `<div style="font-family:sans-serif; padding:10px; line-height:1.6;">\n  <h2 style="margin:0 0 6px;">Chemistry &amp; Math</h2>\n  <p>Water is <strong>H<sub>2</sub>O</strong> and Einstein wrote <em>E = mc<sup>2</sup></em>.</p>\n  <p>Price: <del>₹999</del> <mark>₹499</mark> — Use <code>print("Hi")</code>!</p>\n</div>`
+            }
+          ]
+        },
+        {
+          id: "html-media",
+          icon: "🖼️",
+          title: "Links, Images & Media",
+          level: "basic",
+          short: "<a>, <img>, <figure>, <audio>, <video> & <iframe>.",
+          overview: "Connect pages together with hyperlinks and embed images, audio tracks, videos, and nested webpages cleanly.",
+          notes: [
+            "Always provide meaningful alt='' text on <img> tags for accessibility and broken-image fallback.",
+            "Use target='_blank' rel='noopener noreferrer' when opening external links in a new tab."
+          ],
+          items: [
+            { name: "<a href='...'>", desc: "Hyperlink to URLs, #section anchors, mailto:, tel:, or download files.", ex: "<a href='https://python.org' target='_blank'>Python</a>" },
+            { name: "<img src='' alt=''>", desc: "Embeds an image. Supports width, height, and loading='lazy'.", ex: "<img src='logo.png' alt='Logo' width='80'>" },
+            { name: "<figure> & <figcaption>", desc: "Groups an image/diagram together with its visible caption.", ex: "<figure><img ...><figcaption>Fig 1</figcaption></figure>" },
+            { name: "<picture> & <source>", desc: "Serves different image sizes/formats depending on screen width.", ex: "<picture><source media='(min-width:600px)' srcset='big.jpg'><img src='sm.jpg'></picture>" },
+            { name: "<audio controls>", desc: "Native audio player supporting autoplay, loop, and muted.", ex: "<audio controls src='song.mp3'></audio>" },
+            { name: "<video controls>", desc: "Native video player supporting poster thumbnail, width, and loop.", ex: "<video controls width='300' src='clip.mp4'></video>" },
+            { name: "<iframe src=''>", desc: "Embeds another webpage, map, or interactive sandbox inside a frame.", ex: "<iframe src='page.html' title='Demo'></iframe>" }
+          ],
+          examples: [
+            {
+              title: "Links, Styled SVG Image & Figure Caption",
+              code: `<div style="font-family:sans-serif; padding:10px;">\n  <a href="#info" style="color:#2563eb; font-weight:bold;">Jump to Info ↓</a>\n  <figure style="margin:10px 0; text-align:center;">\n    <svg width="160" height="60"><rect width="160" height="60" rx="10" fill="#2563eb"/><text x="80" y="36" fill="#fff" text-anchor="middle" font-size="18" font-family="sans-serif">HTML Media</text></svg>\n    <figcaption style="font-size:12px; color:#555;">Fig 1. Inline graphic inside &lt;figure&gt;</figcaption>\n  </figure>\n  <p id="info">Section reached via #anchor link!</p>\n</div>`
+            }
+          ]
+        },
+        {
+          id: "html-lists-tables",
+          icon: "📊",
+          title: "Lists & Tables",
+          level: "basic",
+          short: "ul, ol, dl description lists, tables, colspan & rowspan.",
+          overview: "Present menus and steps using lists, and structured tabular data using semantic tables with headers and merged cells.",
+          notes: [
+            "Never use <table> for page layouts—use CSS Flexbox or Grid instead."
+          ],
+          items: [
+            { name: "<ul> & <li>", desc: "Unordered bulleted list and its list items.", ex: "<ul><li>Apple</li><li>Mango</li></ul>" },
+            { name: "<ol type='' start=''>", desc: "Ordered numbered/lettered list (type: 1, A, a, I, i).", ex: "<ol type='A' start='3'><li>Step</li></ol>" },
+            { name: "<dl>, <dt>, <dd>", desc: "Description list: <dt> is the term, <dd> is its definition.", ex: "<dl><dt>HTML</dt><dd>Markup language</dd></dl>" },
+            { name: "<table> & <caption>", desc: "Defines a table and its accessible top title.", ex: "<table><caption>Scores</caption>...</table>" },
+            { name: "<thead>, <tbody>, <tfoot>", desc: "Separates header rows, main data rows, and footer totals.", ex: "<thead><tr><th>Name</th></tr></thead>" },
+            { name: "<tr>, <th>, <td>", desc: "Table Row, bold centered Table Header cell, and Table Data cell.", ex: "<tr><td>Python</td><td>100</td></tr>" },
+            { name: "colspan / rowspan", desc: "Attributes on <th> or <td> to merge cells horizontally or vertically.", ex: "<td colspan='2'>Total: 195</td>" }
+          ],
+          examples: [
+            {
+              title: "Semantic Table with colspan & Description List",
+              code: `<div style="font-family:sans-serif; padding:8px; font-size:13px;">\n  <table border="1" cellpadding="5" style="border-collapse:collapse; width:100%;">\n    <thead style="background:#e2e8f0;"><tr><th>Subject</th><th>Marks</th></tr></thead>\n    <tbody>\n      <tr><td>Python</td><td>98</td></tr>\n      <tr><td>HTML</td><td>96</td></tr>\n    </tbody>\n    <tfoot><tr><td colspan="2"><strong>Total: 194 / 200</strong></td></tr></tfoot>\n  </table>\n</div>`
+            }
+          ]
+        },
+        {
+          id: "html-forms",
+          icon: "📝",
+          title: "Forms & All Input Types",
+          level: "intermediate",
+          short: "form, label, all 16 input types, select, textarea & validation.",
+          overview: "Forms collect user input for logins, searches, settings, and surveys, with built-in HTML5 validation before JavaScript even runs.",
+          notes: [
+            "Connect <label for='myId'> to <input id='myId'> so tapping the label focuses the input on mobile.",
+            "Every input you want submitted must have a name='...' attribute."
+          ],
+          items: [
+            { name: "<form action='' method=''>", desc: "Wraps form controls; method is usually GET (URL) or POST (body).", ex: "<form method='post'>...</form>" },
+            { name: "type='text / password / email'", desc: "Standard text, masked password, and email-validated input.", ex: "<input type='email' required>" },
+            { name: "type='number / range / tel'", desc: "Numeric keypad, slider bar, and phone dialer inputs.", ex: "<input type='range' min='0' max='100'>" },
+            { name: "type='date / time / color'", desc: "Native calendar date picker, time selector, and color picker.", ex: "<input type='date'>" },
+            { name: "type='checkbox / radio'", desc: "Checkboxes allow multiple picks; radios with same name allow only one.", ex: "<input type='radio' name='plan' value='pro'>" },
+            { name: "type='file / hidden / search'", desc: "File uploader (accept='image/*'), hidden values, and search bar.", ex: "<input type='file' accept='.py'>" },
+            { name: "<textarea rows='' cols=''>", desc: "Multi-line text input box for comments or code.", ex: "<textarea rows='3'></textarea>" },
+            { name: "<select> & <option>", desc: "Dropdown menu; group items with <optgroup label=''>.", ex: "<select><option>Python</option></select>" },
+            { name: "<datalist>", desc: "Provides autocomplete suggestions for an <input list='id'>.", ex: "<datalist id='langs'><option value='Python'></datalist>" },
+            { name: "<fieldset> & <legend>", desc: "Visually groups related inputs inside a labeled border box.", ex: "<fieldset><legend>Profile</legend>...</fieldset>" },
+            { name: "Validation Attributes", desc: "required, minlength, maxlength, min, max, step, pattern (regex), placeholder, readonly, disabled.", ex: "<input required minlength='4' placeholder='Username'>" }
+          ],
+          examples: [
+            {
+              title: "Interactive HTML5 Form with Native Pickers",
+              code: `<form style="font-family:sans-serif; padding:10px; font-size:13px;" onsubmit="event.preventDefault(); document.getElementById('msg').textContent='Submitted! Range='+r.value;">\n  <label>Name: <input required placeholder="Type name"></label><br><br>\n  <label>Color: <input type="color" value="#3b82f6"></label>\n  <label style="margin-left:10px;">Level: <input id="r" type="range" min="1" max="10" value="7"></label><br><br>\n  <button type="submit" style="padding:5px 12px; background:#2563eb; color:#fff; border:none; border-radius:5px;">Submit</button>\n  <span id="msg" style="margin-left:8px; color:green;"></span>\n</form>`
+            }
+          ]
+        },
+        {
+          id: "html-semantic",
+          icon: "🧱",
+          title: "Semantic & Interactive Tags",
+          level: "intermediate",
+          short: "header, nav, main, article, details, dialog, progress & meter.",
+          overview: "Semantic tags describe the MEANING of page regions instead of using generic <div> everywhere, improving SEO, accessibility, and code readability.",
+          notes: [
+            "Interactive HTML5 tags like <details> and <dialog> work natively without heavy JS libraries."
+          ],
+          items: [
+            { name: "<header> & <footer>", desc: "Top introductory banner/logo area and bottom copyright/links area.", ex: "<header><h1>Site</h1></header>" },
+            { name: "<nav>", desc: "Wraps primary navigation menus and link bars.", ex: "<nav><a href='#'>Home</a></nav>" },
+            { name: "<main>", desc: "The unique primary content of the page (use only once per page).", ex: "<main>...</main>" },
+            { name: "<section> & <article>", desc: "<section> groups a theme; <article> is self-contained (blog post/card).", ex: "<article><h2>News</h2></article>" },
+            { name: "<aside>", desc: "Secondary sidebar content, callout notes, or related links.", ex: "<aside>Tip: Save often</aside>" },
+            { name: "<details> & <summary>", desc: "Built-in expandable accordion dropdown with zero JavaScript.", ex: "<details><summary>Read more</summary><p>Hidden info</p></details>" },
+            { name: "<dialog>", desc: "Native popup modal dialog controlled with .showModal() and .close().", ex: "<dialog id='d'>Hello!</dialog>" },
+            { name: "<progress> & <meter>", desc: "<progress> shows task completion; <meter> shows a gauge (battery/disk).", ex: "<progress value='70' max='100'></progress>" },
+            { name: "<time datetime=''>", desc: "Machine-readable date/time for calendars and search engines.", ex: "<time datetime='2026-12-04'>Dec 4</time>" }
+          ],
+          examples: [
+            {
+              title: "Zero-JS Accordion, Progress & Meter",
+              code: `<div style="font-family:sans-serif; padding:10px; font-size:13px;">\n  <details open style="border:1px solid #cbd5e1; padding:8px; border-radius:6px;">\n    <summary style="cursor:pointer; font-weight:bold;">Tap to Expand / Collapse</summary>\n    <p style="margin:6px 0 0;">Built purely with &lt;details&gt; and &lt;summary&gt;!</p>\n  </details><br>\n  Download: <progress value="80" max="100"></progress> 80%<br><br>\n  Battery: <meter value="0.7" min="0" max="1" low="0.25" high="0.75" optimum="0.9"></meter>\n</div>`
+            }
+          ]
+        },
+        {
+          id: "html-attributes",
+          icon: "🏷️",
+          title: "Global Attributes & Elements",
+          level: "intermediate",
+          short: "id, class, data-*, contenteditable, block vs inline elements.",
+          overview: "Attributes sit inside opening tags as name='value' pairs to configure behavior, styling, and JavaScript hooks.",
+          notes: [
+            "Block elements (div, p, h1, ul, section) start on a new line and take full width; Inline elements (span, a, strong, img) sit side by side.",
+            "Every id on a page must be unique, while a class can be shared by many elements."
+          ],
+          items: [
+            { name: "id='uniqueName'", desc: "Unique identifier for JS (getElementById), CSS (#id), and #anchor links.", ex: "<div id='header'></div>" },
+            { name: "class='a b'", desc: "Assigns one or more reusable CSS/JS class names separated by spaces.", ex: "<button class='btn primary'>Go</button>" },
+            { name: "style='prop: val;'", desc: "Applies inline CSS rules directly to one element.", ex: "<p style='color:red;'>Alert</p>" },
+            { name: "data-*='value'", desc: "Stores custom private data readable in JS via element.dataset.", ex: "<li data-id='42'>Item</li>" },
+            { name: "title='tooltip'", desc: "Displays extra tooltip info on hover / accessibility readers.", ex: "<span title='Python 3.12'>Py</span>" },
+            { name: "hidden / disabled", desc: "hidden hides element completely; disabled locks form buttons/inputs.", ex: "<button disabled>Loading...</button>" },
+            { name: "contenteditable='true'", desc: "Turns any HTML element into a live user-editable text box.", ex: "<div contenteditable='true'>Edit me!</div>" },
+            { name: "tabindex='0'", desc: "Controls keyboard Tab focus order on elements.", ex: "<div tabindex='0'>Focusable</div>" }
+          ],
+          examples: [
+            {
+              title: "Live Editable Box & data-* Attribute",
+              code: `<div style="font-family:sans-serif; padding:10px; font-size:13px;">\n  <div contenteditable="true" style="border:2px dashed #3b82f6; padding:8px; border-radius:6px;">Tap here and edit this text directly!</div><br>\n  <button data-score="99" onclick="alert('Data score: ' + this.dataset.score)" style="padding:6px 10px;">Read data-score</button>\n</div>`
+            }
+          ]
+        },
+        {
+          id: "html-css-layout",
+          icon: "🎨",
+          title: "CSS, Flexbox & Grid",
+          level: "advanced",
+          short: "Box Model, Flexbox, CSS Grid, Media Queries & Variables.",
+          overview: "CSS controls visual presentation and responsive layouts across portrait phones, landscape tablets, and wide desktop screens.",
+          notes: [
+            "Always set * { box-sizing: border-box; } so padding and borders never break 50%/100% widths.",
+            "Use Flexbox for 1D rows/columns and CSS Grid for 2D grids."
+          ],
+          items: [
+            { name: "Box Model", desc: "Every element has content → padding → border → margin.", ex: "padding: 12px; border: 1px solid; margin: 8px;" },
+            { name: "display: flex", desc: "1D layout; control alignment with justify-content, align-items, gap, flex-wrap.", ex: "display: flex; justify-content: space-between; gap: 8px;" },
+            { name: "display: grid", desc: "2D layout; define tracks with grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)).", ex: "display: grid; grid-template-columns: 1fr 1fr; gap: 10px;" },
+            { name: "position", desc: "static (default), relative, absolute (to nearest relative parent), fixed (viewport), sticky.", ex: "position: sticky; top: 0;" },
+            { name: "@media Queries", desc: "Applies CSS conditionally based on screen width or orientation.", ex: "@media (orientation: landscape) { ... }" },
+            { name: "CSS Variables (--name)", desc: "Reusable theme tokens defined in :root and read with var(--name).", ex: ":root { --main: #3b82f6; } color: var(--main);" }
+          ],
+          examples: [
+            {
+              title: "Responsive Flexbox & CSS Grid Demo",
+              code: `<style>\n  .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; font-family:sans-serif; padding:8px; }\n  .card { background:#2563eb; color:#fff; padding:16px 8px; text-align:center; border-radius:8px; font-weight:bold; }\n  .card:nth-child(2) { background:#16a34a; }\n  .card:nth-child(3) { background:#ef4444; }\n</style>\n<div class="grid">\n  <div class="card">Grid 1</div>\n  <div class="card">Grid 2</div>\n  <div class="card">Grid 3</div>\n</div>`
+            }
+          ]
+        },
+        {
+          id: "html-js-dom",
+          icon: "⚡",
+          title: "HTML + JavaScript DOM",
+          level: "advanced",
+          short: "Selecting elements, events, classList, creating nodes & localStorage.",
+          overview: "The Document Object Model (DOM) lets JavaScript read, create, animate, and update HTML elements in real time when users tap or type.",
+          notes: [
+            "Prefer textContent over innerHTML when displaying user input to prevent XSS security bugs."
+          ],
+          items: [
+            { name: "document.getElementById(id)", desc: "Fastest way to select a single element by its unique id.", ex: "const el = document.getElementById('box');" },
+            { name: "querySelector() / querySelectorAll()", desc: "Selects first or all elements matching any CSS selector.", ex: "document.querySelectorAll('.btn')" },
+            { name: "el.textContent / el.innerHTML", desc: "Changes plain text safely or injects parsed HTML markup.", ex: "el.textContent = 'Ready';" },
+            { name: "el.classList.add/remove/toggle()", desc: "Cleanly adds, removes, or switches CSS classes.", ex: "panel.classList.toggle('open');" },
+            { name: "el.addEventListener(event, fn)", desc: "Listens for click, input, submit, keydown, change, scroll, load.", ex: "btn.addEventListener('click', () => ...);" },
+            { name: "document.createElement(tag)", desc: "Builds a new HTML node in JS; attach with parent.appendChild(node).", ex: "const li = document.createElement('li');" },
+            { name: "localStorage.setItem / getItem", desc: "Saves key-value strings offline permanently inside the browser.", ex: "localStorage.setItem('theme', 'dark');" }
+          ],
+          examples: [
+            {
+              title: "Interactive Todo List Built with DOM Methods",
+              code: `<div style="font-family:sans-serif; padding:10px; font-size:13px;">\n  <input id="inp" placeholder="Add task..." style="padding:5px;">\n  <button id="add" style="padding:5px 10px; background:#2563eb; color:#fff; border:none; border-radius:4px;">Add</button>\n  <ul id="list" style="margin:8px 0 0; padding-left:18px;"></ul>\n</div>\n<script>\n  const inp = document.getElementById("inp");\n  const list = document.getElementById("list");\n  document.getElementById("add").addEventListener("click", () => {\n    if (!inp.value.trim()) return;\n    const li = document.createElement("li");\n    li.textContent = inp.value;\n    list.appendChild(li);\n    inp.value = "";\n  });\n<\/script>`
+            }
+          ]
+        },
+        {
+          id: "html-canvas-aria",
+          icon: "🎮",
+          title: "Canvas, SVG, ARIA & PWA",
+          level: "advanced",
+          short: "2D Canvas drawing, SVG vector paths, accessibility & installable PWAs.",
+          overview: "Top-level HTML5 unlocks 2D graphics, crisp scalable vector icons, screen-reader accessibility, and installable offline Android Progressive Web Apps.",
+          notes: [
+            "Canvas draws pixels (great for games and charts); SVG draws scalable math shapes (great for logos and icons)."
+          ],
+          items: [
+            { name: "<canvas> + getContext('2d')", desc: "Pixel drawing surface for games, graphs, and simulations.", ex: "const ctx = c.getContext('2d');" },
+            { name: "ctx.fillRect / arc / lineTo", desc: "Draws rectangles, circles, paths, and text (ctx.fillText).", ex: "ctx.fillStyle='blue'; ctx.fillRect(10,10,50,50);" },
+            { name: "<svg> Shapes", desc: "Resolution-independent <rect>, <circle>, <line>, <polygon>, <path>.", ex: "<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='40'/></svg>" },
+            { name: "aria-label / aria-hidden / role", desc: "Makes icon-only buttons and custom widgets understandable to screen readers.", ex: "<button aria-label='Close'>✕</button>" },
+            { name: "PWA manifest.json", desc: "Links app name, icon, theme color, and display: 'standalone' for Android install.", ex: "<link rel='manifest' href='./manifest.json'>" }
+          ],
+          examples: [
+            {
+              title: "HTML5 Canvas 2D Graphics",
+              code: `<div style="padding:8px; text-align:center;">\n  <canvas id="cv" width="260" height="120" style="border:1px solid #94a3b8; border-radius:8px; background:#0f172a;"></canvas>\n</div>\n<script>\n  const ctx = document.getElementById("cv").getContext("2d");\n  ctx.fillStyle = "#3b82f6";\n  ctx.fillRect(20, 30, 70, 60);\n  ctx.fillStyle = "#ef4444";\n  ctx.beginPath();\n  ctx.arc(150, 60, 30, 0, Math.PI * 2);\n  ctx.fill();\n  ctx.fillStyle = "#f8fafc";\n  ctx.font = "bold 14px sans-serif";\n  ctx.fillText("Canvas 2D", 190, 65);\n<\/script>`
+            }
+          ]
+        }
+      ]
     };
 
-    let selectedLearnLang = null;
-    let selectedLearnLevel = "all";
+    let activeLearnLang = null;
+    let activeLearnCatId = null;
 
     function openLearnModal() {
-      selectedLearnLang = null;
-      selectedLearnLevel = "all";
+      activeLearnLang = null;
+      activeLearnCatId = null;
       renderLearnChoice();
       document.getElementById("learn-overlay").classList.add("open");
     }
@@ -1436,79 +2073,166 @@
 
     function renderLearnChoice() {
       const body = document.getElementById("learn-body");
+      const pyTopics = learnDB.python.length;
+      const pyItems = learnDB.python.reduce((acc, c) => acc + c.items.length, 0);
+      const htmlTopics = learnDB.html.length;
+      const htmlItems = learnDB.html.reduce((acc, c) => acc + c.items.length, 0);
+
       body.innerHTML = `
-        <h2 style="font-size:1.2rem; margin-bottom:6px;">What do you want to learn?</h2>
-        <p style="font-size:0.86rem; color:var(--muted);">Choose a language below to explore lessons from Basic to Advanced with live examples.</p>
+        <h2 style="font-size:1.2rem; margin-bottom:6px;">Choose what you want to learn</h2>
+        <p style="font-size:0.86rem; color:var(--muted);">Tap a language to browse full categories—tap any category to see every function, method, keyword, or tag with runnable examples.</p>
         <div class="choice-grid">
-          <button class="choice-card python" onclick="openCourse('python')">
+          <button class="choice-card python" onclick="renderCategoryList('python')">
             <div class="choice-icon">🐍</div>
             <h3>Learn Python</h3>
-            <p>Variables, loops, lists, functions, error handling, OOP, decorators, generators, and async programming. Load any example directly into PyPocket.</p>
-            <span class="choice-tag">14 Lessons • Basic to Advanced</span>
+            <p>Keywords, Data Types, Operators, Strings, Lists, Tuples, Sets, Dictionaries, Conditionals, Loops, Functions, Built-ins, OOP, Files &amp; Advanced.</p>
+            <span class="choice-tag">${pyTopics} Categories • ${pyItems}+ Functions &amp; Concepts</span>
           </button>
-          <button class="choice-card html" onclick="openCourse('html')">
+          <button class="choice-card html" onclick="renderCategoryList('html')">
             <div class="choice-icon">🌐</div>
             <h3>Learn HTML</h3>
-            <p>Page structure, formatting, links, tables, forms, semantic HTML5, Flexbox, JavaScript DOM, Canvas graphics, and offline storage with live preview.</p>
-            <span class="choice-tag">13 Lessons • Basic to Advanced</span>
+            <p>Document &amp; Meta, Text Formatting, Links &amp; Media, Lists &amp; Tables, All Form Inputs, Semantic HTML5, Attributes, CSS Flexbox/Grid, DOM &amp; Canvas.</p>
+            <span class="choice-tag">${htmlTopics} Categories • ${htmlItems}+ Tags &amp; APIs</span>
           </button>
         </div>
       `;
-    }
-
-    function openCourse(lang, level = "all") {
-      selectedLearnLang = lang;
-      selectedLearnLevel = level;
-      const course = learnCourses[lang];
-      const body = document.getElementById("learn-body");
-
-      const filtered = level === "all"
-        ? course.lessons
-        : course.lessons.filter((l) => l.level === level);
-
-      let html = `
-        <div class="course-nav">
-          <button class="small-btn" onclick="renderLearnChoice()">← Switch Language</button>
-          <div class="level-tabs">
-            <button class="level-tab ${level === "all" ? "active" : ""}" onclick="openCourse('${lang}', 'all')">All</button>
-            <button class="level-tab ${level === "basic" ? "active" : ""}" onclick="openCourse('${lang}', 'basic')">Basic</button>
-            <button class="level-tab ${level === "intermediate" ? "active" : ""}" onclick="openCourse('${lang}', 'intermediate')">Intermediate</button>
-            <button class="level-tab ${level === "advanced" ? "active" : ""}" onclick="openCourse('${lang}', 'advanced')">Advanced</button>
-          </div>
-        </div>
-      `;
-
-      filtered.forEach((lesson, idx) => {
-        const formattedCode = lang === "python" ? highlightPython(lesson.code) : escapeHtml(lesson.code);
-        const lessonIndex = course.lessons.indexOf(lesson);
-        const lvlClass = "lvl-" + lesson.level;
-
-        html += `
-          <div class="lesson-card">
-            <div class="lesson-top">
-              <h4>${lesson.title}</h4>
-              <span class="lvl-pill ${lvlClass}">${lesson.level}</span>
-            </div>
-            <div class="lesson-desc">${escapeHtml(lesson.desc)}</div>
-            <pre class="lesson-code">${formattedCode}</pre>
-            <div class="lesson-actions">
-              ${lang === "python"
-                ? `<button class="run-btn" onclick="tryPythonLesson(${lessonIndex})">▶ Try in Editor</button>`
-                : `<button class="run-btn" onclick="toggleHtmlPreview(${lessonIndex})">👁️ Live Preview</button>`
-              }
-              <button class="small-btn" onclick="copyLessonCode('${lang}', ${lessonIndex}, this)">📋 Copy</button>
-            </div>
-            ${lang === "html" ? `<iframe id="html-prev-${lessonIndex}" class="html-preview-frame" sandbox="allow-scripts allow-modals"></iframe>` : ""}
-          </div>
-        `;
-      });
-
-      body.innerHTML = html;
       body.scrollTop = 0;
     }
 
-    function tryPythonLesson(index) {
-      const code = learnCourses.python.lessons[index].code;
+    function renderCategoryList(lang, searchQuery = "") {
+      activeLearnLang = lang;
+      activeLearnCatId = null;
+      const categories = learnDB[lang];
+      const q = searchQuery.trim().toLowerCase();
+      const body = document.getElementById("learn-body");
+
+      const filtered = q
+        ? categories.filter((c) =>
+            c.title.toLowerCase().includes(q) ||
+            c.short.toLowerCase().includes(q) ||
+            c.items.some((it) => it.name.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q))
+          )
+        : categories;
+
+      const langLabel = lang === "python" ? "🐍 Python" : "🌐 HTML";
+
+      let cardsHtml = "";
+      if (filtered.length === 0) {
+        cardsHtml = `<p style="color:var(--muted); font-size:0.86rem; padding:12px 0;">No categories or functions matched "${escapeHtml(searchQuery)}".</p>`;
+      } else {
+        cardsHtml = `<div class="cat-grid">` + filtered.map((cat) => `
+          <button class="cat-card" onclick="renderCategoryDetail('${lang}', '${cat.id}')">
+            <div class="cat-top">
+              <span class="cat-icon">${cat.icon}</span>
+              <span class="lvl-pill lvl-${cat.level}">${cat.level}</span>
+            </div>
+            <h4>${escapeHtml(cat.title)}</h4>
+            <p>${escapeHtml(cat.short)}</p>
+            <div class="cat-count">${cat.items.length} items • Tap to open →</div>
+          </button>
+        `).join("") + `</div>`;
+      }
+
+      body.innerHTML = `
+        <div class="learn-topbar">
+          <button class="small-btn" onclick="renderLearnChoice()">← Switch Language</button>
+          <strong style="font-size:0.95rem;">${langLabel} Categories</strong>
+        </div>
+        <input id="learn-search-input" class="learn-search" type="search" placeholder="Search any category, function, method, or tag (e.g. tuple, split, form)..." value="${escapeHtml(searchQuery)}" />
+        ${cardsHtml}
+      `;
+
+      const searchInput = document.getElementById("learn-search-input");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          const val = e.target.value;
+          const pos = e.target.selectionStart;
+          renderCategoryList(lang, val);
+          const refreshed = document.getElementById("learn-search-input");
+          if (refreshed) {
+            refreshed.focus();
+            refreshed.setSelectionRange(pos, pos);
+          }
+        });
+      }
+    }
+
+    function renderCategoryDetail(lang, catId) {
+      activeLearnLang = lang;
+      activeLearnCatId = catId;
+      const categories = learnDB[lang];
+      const catIndex = categories.findIndex((c) => c.id === catId);
+      const cat = categories[catIndex];
+      if (!cat) return;
+
+      const body = document.getElementById("learn-body");
+      const prevCat = catIndex > 0 ? categories[catIndex - 1] : null;
+      const nextCat = catIndex < categories.length - 1 ? categories[catIndex + 1] : null;
+
+      const notesHtml = cat.notes && cat.notes.length
+        ? `<ul class="detail-notes">${cat.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>`
+        : "";
+
+      const refItemsHtml = cat.items.map((it) => `
+        <div class="ref-item">
+          <div class="ref-head">
+            <span class="ref-name">${escapeHtml(it.name)}</span>
+          </div>
+          <div class="ref-desc">${escapeHtml(it.desc)}</div>
+          <div class="ref-ex">${lang === "python" ? highlightPython(it.ex) : escapeHtml(it.ex)}</div>
+        </div>
+      `).join("");
+
+      const examplesHtml = cat.examples.map((ex, idx) => {
+        const formatted = lang === "python" ? highlightPython(ex.code) : escapeHtml(ex.code);
+        return `
+          <div class="example-card">
+            <h4>${escapeHtml(ex.title)}</h4>
+            <pre class="lesson-code">${formatted}</pre>
+            <div class="lesson-actions">
+              ${lang === "python"
+                ? `<button class="run-btn" onclick="tryCategoryCode('${cat.id}', ${idx})">▶ Try in Editor</button>`
+                : `<button class="run-btn" onclick="toggleCatHtmlPreview('${cat.id}', ${idx})">👁️ Live Preview</button>`
+              }
+              <button class="small-btn" onclick="copyCategoryCode('${lang}', '${cat.id}', ${idx}, this)">📋 Copy</button>
+            </div>
+            ${lang === "html" ? `<iframe id="cat-prev-${cat.id}-${idx}" class="html-preview-frame" sandbox="allow-scripts allow-modals"></iframe>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      body.innerHTML = `
+        <div class="learn-topbar">
+          <button class="small-btn" onclick="renderCategoryList('${lang}')">← All Categories</button>
+          <div style="display:flex; gap:6px;">
+            ${prevCat ? `<button class="small-btn" onclick="renderCategoryDetail('${lang}', '${prevCat.id}')">← Prev</button>` : ""}
+            ${nextCat ? `<button class="small-btn" onclick="renderCategoryDetail('${lang}', '${nextCat.id}')">Next →</button>` : ""}
+          </div>
+        </div>
+
+        <div class="detail-hero">
+          <h2>${cat.icon} ${escapeHtml(cat.title)} <span class="lvl-pill lvl-${cat.level}">${cat.level}</span></h2>
+          <p>${escapeHtml(cat.overview)}</p>
+          ${notesHtml}
+        </div>
+
+        <div class="section-heading">📚 Complete Functions, Methods &amp; Syntax (${cat.items.length})</div>
+        <div class="ref-list">${refItemsHtml}</div>
+
+        <div class="section-heading">💻 Working Examples</div>
+        ${examplesHtml}
+      `;
+      body.scrollTop = 0;
+    }
+
+    function findCategoryExample(lang, catId, exIndex) {
+      const cat = learnDB[lang].find((c) => c.id === catId);
+      return cat && cat.examples[exIndex] ? cat.examples[exIndex].code : "";
+    }
+
+    function tryCategoryCode(catId, exIndex) {
+      const code = findCategoryExample("python", catId, exIndex);
+      if (!code) return;
       editor.value = code;
       errorLineNumber = null;
       localStorage.setItem("pypocket_code", code);
@@ -1517,21 +2241,21 @@
       closeLearnModal();
     }
 
-    function toggleHtmlPreview(index) {
-      const frame = document.getElementById("html-prev-" + index);
+    function toggleCatHtmlPreview(catId, exIndex) {
+      const frame = document.getElementById(`cat-prev-${catId}-${exIndex}`);
       if (!frame) return;
       if (frame.classList.contains("visible")) {
         frame.classList.remove("visible");
         frame.srcdoc = "";
       } else {
-        frame.srcdoc = learnCourses.html.lessons[index].code;
+        frame.srcdoc = findCategoryExample("html", catId, exIndex);
         frame.classList.add("visible");
       }
     }
 
-    function copyLessonCode(lang, index, btn) {
-      const code = learnCourses[lang].lessons[index].code;
-      if (navigator.clipboard) {
+    function copyCategoryCode(lang, catId, exIndex, btn) {
+      const code = findCategoryExample(lang, catId, exIndex);
+      if (navigator.clipboard && code) {
         navigator.clipboard.writeText(code).then(() => {
           const old = btn.textContent;
           btn.textContent = "✓ Copied";
@@ -1645,7 +2369,6 @@ def _run_repl_line(line):
       }
     }
 
-    // Run Compiler Mode (Full Script)
     async function runScript() {
       if (!pyodide) return;
       clearOutput();
@@ -1681,7 +2404,6 @@ def _run_repl_line(line):
       }
     }
 
-    // Run Interpreter Mode (REPL Line)
     async function runReplLine() {
       if (!pyodide) return;
       const line = replInput.value;
@@ -1711,7 +2433,6 @@ def _run_repl_line(line):
       }
     }
 
-    // REPL Enter & History Navigation
     replInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -1734,7 +2455,6 @@ def _run_repl_line(line):
       }
     });
 
-    // Package Installer Modal
     function openPkgModal() { document.getElementById("pkg-modal").classList.add("open"); }
     function closePkgModal() { document.getElementById("pkg-modal").classList.remove("open"); }
 
