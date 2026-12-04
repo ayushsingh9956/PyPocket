@@ -17,21 +17,22 @@
       --accent-hover: #2563eb;
       --success: #22c55e;
       --danger: #ef4444;
+      --danger-hover: #dc2626;
       --danger-bg: rgba(239, 68, 68, 0.14);
       --code-bg: #0b1120;
       --gutter-bg: #111827;
       --out-bg: #020617;
 
       /* Syntax Highlighting Colors (Dark Theme) */
-      --tok-kw: #c084fc;       /* Keywords: def, if, for, import, return */
-      --tok-builtin: #38bdf8;  /* Built-in functions: print, range, len, input */
-      --tok-func: #60a5fa;     /* Other functions & methods: sqrt, my_func */
-      --tok-op: #fb7185;       /* Operators: +, -, *, /, =, ==, !=, <, > */
-      --tok-str: #4ade80;      /* Strings: "hello", 'world' */
-      --tok-num: #fbbf24;      /* Numbers: 144, 3.14 */
-      --tok-comment: #64748b;  /* Comments: # note */
-      --tok-dec: #facc15;      /* Decorators: @staticmethod */
-      --tok-punc: #94a3b8;     /* Brackets & colons: ( ) [ ] : */
+      --tok-kw: #c084fc;
+      --tok-builtin: #38bdf8;
+      --tok-func: #60a5fa;
+      --tok-op: #fb7185;
+      --tok-str: #4ade80;
+      --tok-num: #fbbf24;
+      --tok-comment: #64748b;
+      --tok-dec: #facc15;
+      --tok-punc: #94a3b8;
     }
 
     [data-theme="light"] {
@@ -45,6 +46,7 @@
       --accent-hover: #1d4ed8;
       --success: #16a34a;
       --danger: #dc2626;
+      --danger-hover: #b91c1c;
       --danger-bg: rgba(220, 38, 38, 0.1);
       --code-bg: #ffffff;
       --gutter-bg: #f8fafc;
@@ -90,8 +92,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 6px;
+      padding: 7px 8px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
@@ -100,9 +102,9 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       white-space: nowrap;
     }
 
@@ -112,6 +114,7 @@
       border-radius: 50%;
       background: #f59e0b;
       display: inline-block;
+      flex-shrink: 0;
     }
     .status-dot.ready { background: var(--success); }
     .status-dot.error { background: var(--danger); }
@@ -121,7 +124,7 @@
       display: flex;
       background: var(--surface-2);
       border-radius: 8px;
-      padding: 3px;
+      padding: 2px;
       border: 1px solid var(--border);
     }
 
@@ -129,9 +132,9 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 5px 10px;
+      padding: 5px 8px;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
@@ -145,18 +148,40 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+    }
+
+    /* Red Learn Coding Button */
+    .learn-btn {
+      border: none;
+      background: var(--danger);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .learn-btn:active {
+      background: var(--danger-hover);
     }
 
     .icon-btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 5px 9px;
+      padding: 5px 7px;
       border-radius: 7px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    @media (max-width: 400px) {
+      .brand-name { display: none; }
+      .mode-btn { padding: 5px 7px; font-size: 0.74rem; }
+      .learn-btn { padding: 5px 8px; font-size: 0.75rem; }
     }
 
     /* Main Workspace */
@@ -529,7 +554,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.65);
       z-index: 50;
       align-items: center;
       justify-content: center;
@@ -579,6 +604,214 @@
       color: var(--muted);
       min-height: 20px;
     }
+
+    /* Full-Screen Learn Coding Overlay */
+    .learn-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      flex-direction: column;
+    }
+
+    .learn-overlay.open {
+      display: flex;
+    }
+
+    .learn-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .learn-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .learn-badge-red {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+
+    .learn-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px 28px;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Choice Cards Screen */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .choice-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s, transform 0.1s;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .choice-card:active {
+      transform: scale(0.98);
+    }
+
+    .choice-card.python:hover { border-color: #3b82f6; }
+    .choice-card.html:hover { border-color: #f97316; }
+
+    .choice-icon {
+      font-size: 2rem;
+    }
+
+    .choice-card h3 {
+      font-size: 1.15rem;
+    }
+
+    .choice-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .choice-tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+
+    /* Course Controls */
+    .course-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .level-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .level-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .level-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Lesson Cards */
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lesson-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lesson-top h4 {
+      font-size: 0.98rem;
+    }
+
+    .lvl-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .lvl-basic { background: rgba(34, 197, 94, 0.18); color: var(--success); }
+    .lvl-intermediate { background: rgba(59, 130, 246, 0.18); color: var(--accent); }
+    .lvl-advanced { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
+
+    .lesson-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .lesson-code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: "Fira Code", Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text);
+    }
+
+    .lesson-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .html-preview-frame {
+      width: 100%;
+      height: 180px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      display: none;
+    }
+    .html-preview-frame.visible {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -587,7 +820,7 @@
     <header class="topbar">
       <div class="brand">
         <span id="status-dot" class="status-dot" title="Loading Python..."></span>
-        <span>PyPocket</span>
+        <span class="brand-name">PyPocket</span>
       </div>
 
       <!-- Top Key to Switch Compiler & Interpreter Mode -->
@@ -597,7 +830,8 @@
       </div>
 
       <div class="top-actions">
-        <button class="icon-btn" onclick="openPkgModal()" title="Install Python Modules">📦 Pkg</button>
+        <button class="learn-btn" onclick="openLearnModal()" title="Learn Python & HTML">Learn</button>
+        <button class="icon-btn" onclick="openPkgModal()" title="Install Python Modules">📦</button>
         <button id="theme-btn" class="icon-btn" onclick="toggleTheme()" title="Switch Theme">☀️</button>
       </div>
     </header>
@@ -688,6 +922,18 @@
     </div>
   </div>
 
+  <!-- Learn Coding Full-Screen Overlay -->
+  <div id="learn-overlay" class="learn-overlay">
+    <div class="learn-header">
+      <div class="learn-title">
+        <span>Learn Coding</span>
+        <span class="learn-badge-red">Basic → Advanced</span>
+      </div>
+      <button class="small-btn" onclick="closeLearnModal()">✕ Close</button>
+    </div>
+    <div id="learn-body" class="learn-body"></div>
+  </div>
+
   <!-- Pyodide Engine (cached by browser after first load) -->
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script>
@@ -725,15 +971,15 @@
     // Lightweight single-pass Python syntax highlighter
     const pyTokenRegex = new RegExp(
       [
-        /(#[^\n]*)/.source,                                                                                   // 1: Comment
-        /([fFrRbBuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'))/.source,     // 2: String
-        /(@[A-Za-z_]\w*)/.source,                                                                             // 3: Decorator
-        /\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b/.source, // 4: Keyword
-        /\b(abs|all|any|bin|bool|chr|dict|dir|divmod|enumerate|eval|exec|filter|float|format|getattr|hasattr|hash|help|hex|id|input|int|isinstance|issubclass|iter|len|list|map|max|min|next|object|oct|open|ord|pow|print|range|repr|reversed|round|set|setattr|slice|sorted|str|sum|super|tuple|type|vars|zip)\b/.source, // 5: Built-in Function
-        /\b([A-Za-z_]\w*)(?=\s*\()/.source,                                                                   // 6: Custom/Method Function Call
-        /\b(0[xXbBoO][\da-fA-F_]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b/.source,                                  // 7: Number
-        /(==|!=|<=|>=|\*\*|\/\/|<<|>>|\+=|-=|\*=|\/=|%=|&=|\|=|\^=|:=|->|[+\-*/%&|^~<>!=])/.source,          // 8: Operator
-        /([()\[\]{}:.,])/.source                                                                              // 9: Brackets & Punctuation
+        /(#[^\n]*)/.source,
+        /([fFrRbBuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'))/.source,
+        /(@[A-Za-z_]\w*)/.source,
+        /\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b/.source,
+        /\b(abs|all|any|bin|bool|chr|dict|dir|divmod|enumerate|eval|exec|filter|float|format|getattr|hasattr|hash|help|hex|id|input|int|isinstance|issubclass|iter|len|list|map|max|min|next|object|oct|open|ord|pow|print|range|repr|reversed|round|set|setattr|slice|sorted|str|sum|super|tuple|type|vars|zip)\b/.source,
+        /\b([A-Za-z_]\w*)(?=\s*\()/.source,
+        /\b(0[xXbBoO][\da-fA-F_]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b/.source,
+        /(==|!=|<=|>=|\*\*|\/\/|<<|>>|\+=|-=|\*=|\/=|%=|&=|\|=|\^=|:=|->|[+\-*/%&|^~<>!=])/.source,
+        /([()\[\]{}:.,])/.source
       ].join("|"),
       "g"
     );
@@ -821,11 +1067,68 @@
       replHighlight.scrollLeft = replInput.scrollLeft;
     });
 
-    // Support Tab key in editor
+    // Smart Auto-Indent (after ':' adds 4 spaces) & Smart 4-Space Erase
+    function handleSmartEnter() {
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const val = editor.value;
+
+      const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+      const currentLineBeforeCursor = val.slice(lineStart, start);
+      const indentMatch = currentLineBeforeCursor.match(/^[ ]*/);
+      const baseIndent = indentMatch ? indentMatch[0] : "";
+      const extraIndent = currentLineBeforeCursor.trimEnd().endsWith(":") ? "    " : "";
+      const insertText = "\n" + baseIndent + extraIndent;
+
+      editor.value = val.slice(0, start) + insertText + val.slice(end);
+      editor.selectionStart = editor.selectionEnd = start + insertText.length;
+
+      errorLineNumber = null;
+      localStorage.setItem("pypocket_code", editor.value);
+      updateEditorView();
+    }
+
+    function handleSmartBackspace() {
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      if (start !== end || start < 4) return false;
+
+      const val = editor.value;
+      if (val.slice(start - 4, start) === "    ") {
+        editor.value = val.slice(0, start - 4) + val.slice(end);
+        editor.selectionStart = editor.selectionEnd = start - 4;
+
+        errorLineNumber = null;
+        localStorage.setItem("pypocket_code", editor.value);
+        updateEditorView();
+        return true;
+      }
+      return false;
+    }
+
     editor.addEventListener("keydown", (e) => {
       if (e.key === "Tab") {
         e.preventDefault();
         insertAtCursor(editor, "    ");
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        handleSmartEnter();
+      } else if (e.key === "Backspace") {
+        if (handleSmartBackspace()) {
+          e.preventDefault();
+        }
+      }
+    });
+
+    // Fallback for Android virtual keyboards that send key === "Unidentified"
+    editor.addEventListener("beforeinput", (e) => {
+      if (e.inputType === "insertLineBreak") {
+        e.preventDefault();
+        handleSmartEnter();
+      } else if (e.inputType === "deleteContentBackward") {
+        if (handleSmartBackspace()) {
+          e.preventDefault();
+        }
       }
     });
 
@@ -939,7 +1242,307 @@
       insertAtCursor(target, sym);
     }
 
+    // =========================================================================
+    // LEARN CODING MODULE (Python & HTML — Basic to Advanced)
+    // =========================================================================
+    const learnCourses = {
+      python: {
+        name: "Python",
+        lessons: [
+          {
+            level: "basic",
+            title: "1. Print, Variables & Data Types",
+            desc: "Variables store data without needing a type keyword. Python supports strings (str), integers (int), decimals (float), and booleans (bool).",
+            code: `name = "Ruchi"\nage = 16\npi = 3.14\nis_coder = True\n\nprint("Name:", name)\nprint("Type of age:", type(age))`
+          },
+          {
+            level: "basic",
+            title: "2. User Input & Type Conversion",
+            desc: "input() always returns a string. Convert it using int() or float() before doing math.",
+            code: `num_text = "25"\nnum = int(num_text)\nprint("Double:", num * 2)\n\n# Try interactive input:\n# user = input("Enter your name: ")\n# print("Welcome,", user)`
+          },
+          {
+            level: "basic",
+            title: "3. Operators (Arithmetic, Comparison, Logical)",
+            desc: "Use +, -, *, /, // (floor division), % (remainder), and ** (power). Combine conditions with and, or, not.",
+            code: `a, b = 10, 3\nprint("Power:", a ** b)\nprint("Floor Div:", a // b, "Remainder:", a % b)\nprint("Check:", a > 5 and b < 5)`
+          },
+          {
+            level: "basic",
+            title: "4. Conditions (if / elif / else)",
+            desc: "Python uses 4-space indentation after a colon (:) to define code blocks.",
+            code: `score = 86\n\nif score >= 90:\n    print("Grade: A+")\nelif score >= 75:\n    print("Grade: A")\nelse:\n    print("Keep practicing!")`
+          },
+          {
+            level: "basic",
+            title: "5. Loops (for, while, break, continue)",
+            desc: "for loops iterate over ranges or lists. while loops repeat until a condition becomes False.",
+            code: `for i in range(1, 6):\n    if i == 3:\n        continue\n    print("for:", i)\n\ncount = 3\nwhile count > 0:\n    print("countdown:", count)\n    count -= 1`
+          },
+          {
+            level: "intermediate",
+            title: "6. Lists, Tuples, Sets & Dictionaries",
+            desc: "Lists are editable arrays, tuples are fixed, sets remove duplicates, and dicts store key-value pairs.",
+            code: `fruits = ["apple", "mango"]\nfruits.append("banana")\n\nstudent = {"name": "Aarav", "marks": 95}\nprint(fruits[0], "->", student["marks"])\n\nunique_nums = set([1, 2, 2, 3])\nprint("Unique:", unique_nums)`
+          },
+          {
+            level: "intermediate",
+            title: "7. Functions, *args, **kwargs & Lambda",
+            desc: "Functions make code reusable. Use default arguments, *args for multiple inputs, and lambda for one-line functions.",
+            code: `def total(*nums):\n    return sum(nums)\n\nsquare = lambda x: x * x\n\nprint("Sum:", total(5, 10, 15))\nprint("Square of 7:", square(7))`
+          },
+          {
+            level: "intermediate",
+            title: "8. List Comprehensions & String Formatting",
+            desc: "Build transformed lists in a single clean line, and format strings cleanly with f-strings.",
+            code: `evens = [n * n for n in range(1, 11) if n % 2 == 0]\nprint("Even squares:", evens)\n\nprice = 49.5\nprint(f"Total cost: Rs. {price:.2f}")`
+          },
+          {
+            level: "intermediate",
+            title: "9. Error Handling (try / except / finally)",
+            desc: "Catch runtime errors safely so your program never crashes unexpectedly.",
+            code: `try:\n    result = 10 / 0\nexcept ZeroDivisionError as e:\n    print("Caught error:", e)\nfinally:\n    print("Cleanup always runs.")`
+          },
+          {
+            level: "intermediate",
+            title: "10. Standard Modules (math, random, json)",
+            desc: "Import built-in modules to add math, randomness, and JSON data parsing without extra code.",
+            code: `import math, random, json\n\nprint("Sqrt 81:", math.sqrt(81))\nprint("Dice roll:", random.randint(1, 6))\n\ndata = json.dumps({"app": "PyPocket", "v": 2})\nprint("JSON:", data)`
+          },
+          {
+            level: "advanced",
+            title: "11. Object-Oriented Programming (Classes & Inheritance)",
+            desc: "Classes bundle data (attributes) and behavior (methods). Child classes inherit and extend parent classes.",
+            code: `class Device:\n    def __init__(self, name):\n        self.name = name\n\n    def info(self):\n        return f"Device: {self.name}"\n\nclass Phone(Device):\n    def call(self, number):\n        return f"{self.name} calling {number}..."\n\np = Phone("Android")\nprint(p.info())\nprint(p.call("101"))`
+          },
+          {
+            level: "advanced",
+            title: "12. Decorators & Generators (yield)",
+            desc: "Decorators wrap functions to add extra behavior. Generators produce values lazily one at a time to save memory.",
+            code: `def announce(fn):\n    def wrapper(*args):\n        print("Running:", fn.__name__)\n        return fn(*args)\n    return wrapper\n\n@announce\ndef add(a, b):\n    return a + b\n\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint("Result:", add(4, 6))\nprint("Fibonacci:", list(fib(7)))`
+          },
+          {
+            level: "advanced",
+            title: "13. File Handling & Context Managers (with)",
+            desc: "The with statement automatically closes files after reading or writing, even if an error occurs.",
+            code: `with open("notes.txt", "w") as f:\n    f.write("Hello PyPocket!\\nLine 2")\n\nwith open("notes.txt", "r") as f:\n    print(f.read())`
+          },
+          {
+            level: "advanced",
+            title: "14. Async Programming (async / await)",
+            desc: "asyncio lets tasks run concurrently without blocking the app—essential for modern networking and apps.",
+            code: `import asyncio\n\nasync def task(name, delay):\n    await asyncio.sleep(delay)\n    print(f"{name} finished after {delay}s")\n\nasync def main():\n    await asyncio.gather(\n        task("Download A", 0.3),\n        task("Download B", 0.1)\n    )\n\nawait main()`
+          }
+        ]
+      },
+      html: {
+        name: "HTML",
+        lessons: [
+          {
+            level: "basic",
+            title: "1. Basic HTML Page Structure",
+            desc: "Every webpage starts with <!DOCTYPE html>, an <html> root, a <head> for metadata/title, and a <body> for visible content.",
+            code: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Hello World!</h1>\n  <p>Welcome to HTML.</p>\n</body>\n</html>`
+          },
+          {
+            level: "basic",
+            title: "2. Headings, Paragraphs & Text Formatting",
+            desc: "Use <h1> to <h6> for headings, <p> for paragraphs, <strong> for bold, <em> for italic, and <br> for line breaks.",
+            code: `<h2>About Coding</h2>\n<p>HTML builds the <strong>structure</strong> of a website.<br>\nIt is <em>easy</em> and <mark>fun</mark> to learn!</p>`
+          },
+          {
+            level: "basic",
+            title: "3. Links & Images",
+            desc: "Use <a href='...'> for clickable links and <img src='...' alt='...'> to display images with accessible fallback text.",
+            code: `<a href="https://python.org" target="_blank">Visit Python.org</a>\n<br><br>\n<img src="https://via.placeholder.com/160x60/2563eb/ffffff?text=HTML5" alt="HTML5 Banner">`
+          },
+          {
+            level: "basic",
+            title: "4. Lists (Unordered & Ordered)",
+            desc: "Use <ul> for bullet points and <ol> for numbered steps. Each item sits inside an <li> tag.",
+            code: `<h3>My Skills</h3>\n<ul>\n  <li>Python</li>\n  <li>HTML</li>\n</ul>\n<h3>Daily Plan</h3>\n<ol>\n  <li>Learn</li>\n  <li>Build</li>\n</ol>`
+          },
+          {
+            level: "intermediate",
+            title: "5. Tables",
+            desc: "Organize rows and columns using <table>, <tr> (row), <th> (header cell), and <td> (data cell).",
+            code: `<table border="1" cellpadding="6" style="border-collapse:collapse; width:100%;">\n  <tr>\n    <th>Language</th>\n    <th>Use</th>\n  </tr>\n  <tr>\n    <td>Python</td>\n    <td>Logic & AI</td>\n  </tr>\n  <tr>\n    <td>HTML</td>\n    <td>Web Pages</td>\n  </tr>\n</table>`
+          },
+          {
+            level: "intermediate",
+            title: "6. Forms, Inputs & Buttons",
+            desc: "Collect user data using <form>, <label>, <input>, <select>, and <button>.",
+            code: `<form onsubmit="event.preventDefault(); alert('Form submitted!');">\n  <label>Name: <input type="text" placeholder="Your name" required></label><br><br>\n  <label>Track:\n    <select>\n      <option>Python</option>\n      <option>Web Dev</option>\n    </select>\n  </label><br><br>\n  <button type="submit">Submit</button>\n</form>`
+          },
+          {
+            level: "intermediate",
+            title: "7. Div, Span, Classes & IDs",
+            desc: "<div> groups block sections and <span> styles inline text. Use id for one unique element and class for reusable styles.",
+            code: `<style>\n  .card { padding: 12px; border: 2px solid #2563eb; border-radius: 8px; }\n  .highlight { color: #e11d48; font-weight: bold; }\n</style>\n<div id="intro" class="card">\n  Build apps with <span class="highlight">HTML + CSS</span>.\n</div>`
+          },
+          {
+            level: "intermediate",
+            title: "8. Semantic HTML5 Tags",
+            desc: "Semantic tags like <header>, <nav>, <main>, <article>, and <footer> make pages clearer for browsers and screen readers.",
+            code: `<header style="background:#0f172a;color:#fff;padding:8px;">My Site</header>\n<main style="padding:10px;">\n  <article>\n    <h3>Semantic HTML</h3>\n    <p>Cleaner code and better SEO.</p>\n  </article>\n</main>\n<footer style="font-size:12px;color:#555;">© 2026 PyPocket</footer>`
+          },
+          {
+            level: "intermediate",
+            title: "9. Media (Audio, Video & Details)",
+            desc: "Embed native audio/video players with controls, or create zero-JS expandable accordions with <details> and <summary>.",
+            code: `<details open>\n  <summary><strong>Click to toggle secret tip</strong></summary>\n  <p>HTML5 has built-in toggles without needing JavaScript!</p>\n</details>\n<progress value="75" max="100"></progress> 75% Done`
+          },
+          {
+            level: "advanced",
+            title: "10. Responsive Flexbox Layout",
+            desc: "Combine HTML with CSS Flexbox (display: flex) to build layouts that adapt smoothly to Android portrait and landscape screens.",
+            code: `<style>\n  .row { display: flex; gap: 8px; flex-wrap: wrap; }\n  .box { flex: 1; min-width: 90px; background: #2563eb; color: #fff; padding: 14px; text-align: center; border-radius: 8px; }\n</style>\n<div class="row">\n  <div class="box">Box 1</div>\n  <div class="box">Box 2</div>\n  <div class="box">Box 3</div>\n</div>`
+          },
+          {
+            level: "advanced",
+            title: "11. Interactive HTML + JavaScript (DOM)",
+            desc: "Use <script> to select elements by ID, listen to clicks, and update the webpage live.",
+            code: `<button id="btn" style="padding:8px 14px;">Clicks: 0</button>\n<script>\n  let n = 0;\n  const btn = document.getElementById("btn");\n  btn.addEventListener("click", () => {\n    n++;\n    btn.textContent = "Clicks: " + n;\n  });\n<\/script>`
+          },
+          {
+            level: "advanced",
+            title: "12. HTML5 Canvas Graphics",
+            desc: "Draw custom 2D shapes, charts, and games directly inside a <canvas> element using JavaScript.",
+            code: `<canvas id="c" width="240" height="110" style="border:1px solid #999;border-radius:6px;"></canvas>\n<script>\n  const ctx = document.getElementById("c").getContext("2d");\n  ctx.fillStyle = "#3b82f6";\n  ctx.fillRect(15, 20, 80, 60);\n  ctx.fillStyle = "#ef4444";\n  ctx.beginPath();\n  ctx.arc(165, 50, 32, 0, Math.PI * 2);\n  ctx.fill();\n<\/script>`
+          },
+          {
+            level: "advanced",
+            title: "13. Accessibility (ARIA), Meta SEO & LocalStorage",
+            desc: "Top-level web apps use viewport meta tags for mobile scaling, aria-label for accessibility, and localStorage to save user data offline.",
+            code: `<input id="note" aria-label="Quick Note" placeholder="Type & save offline..." style="padding:6px;">\n<button onclick="saveNote()" style="padding:6px 10px;">Save</button>\n<p id="out"></p>\n<script>\n  function saveNote() {\n    const val = document.getElementById("note").value;\n    localStorage.setItem("demo_note", val);\n    document.getElementById("out").textContent = "Saved: " + val;\n  }\n<\/script>`
+          }
+        ]
+      }
+    };
+
+    let selectedLearnLang = null;
+    let selectedLearnLevel = "all";
+
+    function openLearnModal() {
+      selectedLearnLang = null;
+      selectedLearnLevel = "all";
+      renderLearnChoice();
+      document.getElementById("learn-overlay").classList.add("open");
+    }
+
+    function closeLearnModal() {
+      document.getElementById("learn-overlay").classList.remove("open");
+    }
+
+    function renderLearnChoice() {
+      const body = document.getElementById("learn-body");
+      body.innerHTML = `
+        <h2 style="font-size:1.2rem; margin-bottom:6px;">What do you want to learn?</h2>
+        <p style="font-size:0.86rem; color:var(--muted);">Choose a language below to explore lessons from Basic to Advanced with live examples.</p>
+        <div class="choice-grid">
+          <button class="choice-card python" onclick="openCourse('python')">
+            <div class="choice-icon">🐍</div>
+            <h3>Learn Python</h3>
+            <p>Variables, loops, lists, functions, error handling, OOP, decorators, generators, and async programming. Load any example directly into PyPocket.</p>
+            <span class="choice-tag">14 Lessons • Basic to Advanced</span>
+          </button>
+          <button class="choice-card html" onclick="openCourse('html')">
+            <div class="choice-icon">🌐</div>
+            <h3>Learn HTML</h3>
+            <p>Page structure, formatting, links, tables, forms, semantic HTML5, Flexbox, JavaScript DOM, Canvas graphics, and offline storage with live preview.</p>
+            <span class="choice-tag">13 Lessons • Basic to Advanced</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function openCourse(lang, level = "all") {
+      selectedLearnLang = lang;
+      selectedLearnLevel = level;
+      const course = learnCourses[lang];
+      const body = document.getElementById("learn-body");
+
+      const filtered = level === "all"
+        ? course.lessons
+        : course.lessons.filter((l) => l.level === level);
+
+      let html = `
+        <div class="course-nav">
+          <button class="small-btn" onclick="renderLearnChoice()">← Switch Language</button>
+          <div class="level-tabs">
+            <button class="level-tab ${level === "all" ? "active" : ""}" onclick="openCourse('${lang}', 'all')">All</button>
+            <button class="level-tab ${level === "basic" ? "active" : ""}" onclick="openCourse('${lang}', 'basic')">Basic</button>
+            <button class="level-tab ${level === "intermediate" ? "active" : ""}" onclick="openCourse('${lang}', 'intermediate')">Intermediate</button>
+            <button class="level-tab ${level === "advanced" ? "active" : ""}" onclick="openCourse('${lang}', 'advanced')">Advanced</button>
+          </div>
+        </div>
+      `;
+
+      filtered.forEach((lesson, idx) => {
+        const formattedCode = lang === "python" ? highlightPython(lesson.code) : escapeHtml(lesson.code);
+        const lessonIndex = course.lessons.indexOf(lesson);
+        const lvlClass = "lvl-" + lesson.level;
+
+        html += `
+          <div class="lesson-card">
+            <div class="lesson-top">
+              <h4>${lesson.title}</h4>
+              <span class="lvl-pill ${lvlClass}">${lesson.level}</span>
+            </div>
+            <div class="lesson-desc">${escapeHtml(lesson.desc)}</div>
+            <pre class="lesson-code">${formattedCode}</pre>
+            <div class="lesson-actions">
+              ${lang === "python"
+                ? `<button class="run-btn" onclick="tryPythonLesson(${lessonIndex})">▶ Try in Editor</button>`
+                : `<button class="run-btn" onclick="toggleHtmlPreview(${lessonIndex})">👁️ Live Preview</button>`
+              }
+              <button class="small-btn" onclick="copyLessonCode('${lang}', ${lessonIndex}, this)">📋 Copy</button>
+            </div>
+            ${lang === "html" ? `<iframe id="html-prev-${lessonIndex}" class="html-preview-frame" sandbox="allow-scripts allow-modals"></iframe>` : ""}
+          </div>
+        `;
+      });
+
+      body.innerHTML = html;
+      body.scrollTop = 0;
+    }
+
+    function tryPythonLesson(index) {
+      const code = learnCourses.python.lessons[index].code;
+      editor.value = code;
+      errorLineNumber = null;
+      localStorage.setItem("pypocket_code", code);
+      updateEditorView();
+      setMode("compiler");
+      closeLearnModal();
+    }
+
+    function toggleHtmlPreview(index) {
+      const frame = document.getElementById("html-prev-" + index);
+      if (!frame) return;
+      if (frame.classList.contains("visible")) {
+        frame.classList.remove("visible");
+        frame.srcdoc = "";
+      } else {
+        frame.srcdoc = learnCourses.html.lessons[index].code;
+        frame.classList.add("visible");
+      }
+    }
+
+    function copyLessonCode(lang, index, btn) {
+      const code = learnCourses[lang].lessons[index].code;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(() => {
+          const old = btn.textContent;
+          btn.textContent = "✓ Copied";
+          setTimeout(() => { btn.textContent = old; }, 1200);
+        });
+      }
+    }
+
+    // =========================================================================
     // Initialize Pyodide Python Runtime + Clean Error Wrappers
+    // =========================================================================
     async function initPython() {
       appendToConsole(outputConsole, "Loading Python runtime (cached after first load)...\n", "out-sys");
       appendToConsole(replLog, "Loading Python runtime...\n", "out-sys");
@@ -962,7 +1565,6 @@ def _custom_input(msg=""):
 
 builtins.input = _custom_input
 
-# Persistent namespace for Interpreter (REPL) mode
 _repl_globals = {}
 
 def _run_user_script(source_code):
@@ -1050,7 +1652,6 @@ def _run_repl_line(line):
       errorLineNumber = null;
       updateLineNumbers();
 
-      // In portrait mode, open full-screen output; in landscape, it's already visible on the right half
       if (window.innerHeight > window.innerWidth) {
         showPortraitOutput(true);
       }
