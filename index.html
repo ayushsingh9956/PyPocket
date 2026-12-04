@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PyPocket — Android Python IDE</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
   <style>
     :root {
       --bg: #0f172a;
@@ -2480,6 +2482,9 @@ await micropip.install("${pkg.replace(/"/g, "")}")
         status.textContent = `✗ Error: ${err.message || err}`;
       }
     }
+          if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
 
     initPython();
   </script>
